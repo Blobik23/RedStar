@@ -28,18 +28,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuits/Security/hos.rsi
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
-      - state: overlay-inhand-left
-      right:
-      - state: inhand-right
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
-      - state: overlay-inhand-right
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Security/hos.rsi
 
@@ -146,18 +134,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuits/Security/security.rsi
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
-      - state: overlay-inhand-left
-      right:
-      - state: inhand-right
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
-      - state: overlay-inhand-right
 
 - type: entity
   parent: ClothingUniformBase
@@ -200,18 +176,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuits/Security/warden.rsi
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
-      - state: overlay-inhand-left
-      right:
-      - state: inhand-right
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
-      - state: overlay-inhand-right
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Security/warden.rsi
 
@@ -236,3 +200,12 @@
     sprite: Clothing/Uniforms/Jumpsuits/Security/senior_officer.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Security/senior_officer.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, BaseSecurityContraband, ClothingUniformFoldableBase]
+  id: ClothingUniformJumpsuitSecCadet
+  name: security cadet jumpsuit
+  description: A jumpsuit made of strong material, providing robust protection.
+  components:
+  - type: Sprite
+    sprite: Clothing/Uniforms/Jumpsuits/Security/cadet.rsi

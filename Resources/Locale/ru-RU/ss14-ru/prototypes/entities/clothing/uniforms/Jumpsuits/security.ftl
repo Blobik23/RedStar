@@ -30,3 +30,5 @@ ent-ClothingUniformJumpsuitHosFormal = торжественный костюм �
     .desc = Костюм для особых случаев.
 ent-ClothingUniformJumpsuitSeniorOfficer = комбинезон инструктора милиции
     .desc = Признак мастерства и престижа отдела милиции.
+ent-ClothingUniformJumpsuitSecCadet = комбинезон курсанта милиции
+    .desc = Комбинезон из прочного материала, обеспечивающий надёжную защиту.

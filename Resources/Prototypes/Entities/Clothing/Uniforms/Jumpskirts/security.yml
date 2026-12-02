@@ -28,20 +28,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpskirts/Security/hos.rsi
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpskirts/Color/color.rsi
-      - state: overlay-inhand-left
-        sprite: Clothing/Uniforms/Jumpsuits/Security/hos.rsi
-      right:
-      - state: inhand-right
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpskirts/Color/color.rsi
-      - state: overlay-inhand-right
-        sprite: Clothing/Uniforms/Jumpsuits/Security/hos.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpskirts/Security/hos.rsi
 
@@ -126,20 +112,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpskirts/Security/security.rsi
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpskirts/Color/color.rsi
-      - state: overlay-inhand-left
-        sprite: Clothing/Uniforms/Jumpsuits/Security/security.rsi
-      right:
-      - state: inhand-right
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpskirts/Color/color.rsi
-      - state: overlay-inhand-right
-        sprite: Clothing/Uniforms/Jumpsuits/Security/security.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpskirts/Security/security.rsi
 
@@ -151,20 +123,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpskirts/Security/warden.rsi
-  - type: Item
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpskirts/Color/color.rsi
-      - state: overlay-inhand-left
-        sprite: Clothing/Uniforms/Jumpsuits/Security/warden.rsi
-      right:
-      - state: inhand-right
-        color: "#C12D30"
-        sprite: Clothing/Uniforms/Jumpskirts/Color/color.rsi
-      - state: overlay-inhand-right
-        sprite: Clothing/Uniforms/Jumpsuits/Security/warden.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpskirts/Security/warden.rsi
 
