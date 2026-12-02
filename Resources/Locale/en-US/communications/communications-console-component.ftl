@@ -19,7 +19,6 @@ comms-console-station-announcements-header = Station Announcements
 comms-console-station-broadcast-header = Station Broadcast
 comms-console-announce-tab-title = Radio
 comms-console-broadcast-tab-title = Screen
-comms-console-char-limit = {$count}/{$max}
 
 # Popup
 comms-console-permission-denied = Permission denied
@@ -28,7 +27,6 @@ comms-console-message-too-long = Message is too long
 comms-console-message-cannot-send = Communications temporarily disabled
 
 # Placeholder values
-comms-console-announcement-sent-by = Sent by
 comms-console-announcement-unknown-sender = Unknown
 
 # Comms console variant titles
@@ -47,3 +45,4 @@ comms-console-level-Red-flavour-label = Remain vigilant
 comms-console-level-Gamma-flavour-label = Suggest extreme caution
 comms-console-level-Delta-flavour-label = Good luck
 comms-console-level-Epsilon-flavour-label = You're fired
+comms-console-level-Unknown-flavour-label = Stay vigilant

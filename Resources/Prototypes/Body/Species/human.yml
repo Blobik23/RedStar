@@ -94,6 +94,10 @@
   id: MobHuman
   name: Urist McHands
   components:
+  # RS14-start
+  - type: Genome
+    genomeId: Human
+  # RS14-end
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman
@@ -191,6 +195,9 @@
   - type: VisualOrgan
     data:
       sprite: Mobs/Customization/eyes.rsi
+  - type: EyeBlinking
+    eyelidsSprite: /Textures/Mobs/Species/Human/parts.rsi
+  - type: Appearance
 
 - type: entity
   parent: [ OrganBaseTongue, OrganHumanInternal ]

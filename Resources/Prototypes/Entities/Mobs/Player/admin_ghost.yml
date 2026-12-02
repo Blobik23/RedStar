@@ -4,6 +4,11 @@
   name: admin observer
   categories: [ HideSpawnMenu ]
   components:
+  #RS14 Start
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 12
+    baseWalkSpeed: 25
+  #RS14 End
   - type: ContentEye
     maxZoom: 8.916104, 8.916104
   - type: Tag
@@ -92,9 +97,10 @@
     deviceNetId: Wireless
     receiveFrequencyId: CrewMonitor
     transmitFrequencyId: ShuttleTimer
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 500
   - type: StationLimitedNetwork
+  - type: StationTracker
   - type: Thieving
     stripTimeReduction: 9999
     stealthy: true
@@ -112,6 +118,7 @@
     damageCoefficient: 0
   - type: GluedImmune
   - type: LubedImmune
+  - type: ShowNewPlayerIcon
 
 - type: entity
   abstract: true
@@ -215,3 +222,4 @@
     - state: station_records
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.GeneralStationRecordConsoleKey.Key }
+

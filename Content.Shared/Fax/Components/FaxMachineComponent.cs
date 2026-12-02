@@ -1,4 +1,5 @@
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.DeviceNetwork;
 using Content.Shared.Paper;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -26,7 +27,7 @@ public sealed partial class FaxMachineComponent : Component
     /// Device address of fax in network to which data will be send
     /// </summary>
     [DataField("destinationAddress")]
-    public string? DestinationFaxAddress { get; set; }
+    public DeviceAddress? DestinationFaxAddress { get; set; }
 
     /// <summary>
     /// Name of fax in network to which data will be send
@@ -59,20 +60,6 @@ public sealed partial class FaxMachineComponent : Component
     [DataField]
     public bool ReceiveNukeCodes { get; set; } = false;
 
-    // Corvax-StationGoal-Start
-    /// <summary>
-    /// Should that fax receive station goal info
-    /// </summary>
-    [DataField]
-    public bool ReceiveStationGoal { get; set; }
-
-    /// <summary>
-    /// Should that fax receive station goals from other stations
-    /// </summary>
-    [DataField]
-    public bool ReceiveAllStationGoals { get; set; }
-    // Corvax-StationGoal-End
-
     /// <summary>
     /// Sound to play when fax printing new message
     /// </summary>
@@ -89,7 +76,7 @@ public sealed partial class FaxMachineComponent : Component
     /// Known faxes in network by address with fax names
     /// </summary>
     [ViewVariables]
-    public Dictionary<string, string> KnownFaxes { get; } = new();
+    public Dictionary<DeviceAddress, string> KnownFaxes { get; } = new();
 
     /// <summary>
     /// Print queue of the incoming message

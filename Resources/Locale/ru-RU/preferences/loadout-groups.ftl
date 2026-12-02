@@ -29,11 +29,11 @@ loadout-group-captain-neck = Капитан, шея
 loadout-group-captain-backpack = Капитан, рюкзак
 loadout-group-captain-outerclothing = Капитан, верхняя одежда
 
-loadout-group-hop-head = Глава персонала, голова
-loadout-group-hop-jumpsuit = Глава персонала, комбинезон
-loadout-group-hop-neck = Глава персонала, шея
-loadout-group-hop-backpack = Глава персонала, рюкзак
-loadout-group-hop-outerclothing = Глава персонала, верхняя одежда
+loadout-group-hop-head = Начальник отдела кадров, голова
+loadout-group-hop-jumpsuit = Начальник отдела кадров, комбинезон
+loadout-group-hop-neck = Начальник отдела кадров, шея
+loadout-group-hop-backpack = Начальник отдела кадров, рюкзак
+loadout-group-hop-outerclothing = Начальник отдела кадров, верхняя одежда
 
 # Civilian
 loadout-group-passenger-jumpsuit = Пассажир, комбинезон
@@ -63,6 +63,7 @@ loadout-group-chaplain-mask = Священник, маска
 loadout-group-chaplain-jumpsuit = Священник, комбинезон
 loadout-group-chaplain-outerclothing = Священник, верхняя одежда
 loadout-group-chaplain-neck = Священник, шея
+loadout-group-chaplain-shoes = Священник, обувь
 loadout-group-chaplain-bible = Священная книга
 
 loadout-group-janitor-head = Уборщик, голова
@@ -93,11 +94,11 @@ loadout-group-musician-jumpsuit = Музыкант, комбинезон
 loadout-group-musician-outerclothing = Музыкант, верхняя одежда
 
 # Cargo
-loadout-group-quartermaster-head = Квартирмейстер, голова
-loadout-group-quartermaster-jumpsuit = Квартирмейстер, комбинезон
-loadout-group-quartermaster-neck = Квартирмейстер, шея
-loadout-group-quartermaster-outerclothing = Квартирмейстер, верхняя одежда
-loadout-group-quartermaster-shoes = Квартирмейстер, обувь
+loadout-group-quartermaster-head = Заведующий хозяйством, голова
+loadout-group-quartermaster-jumpsuit = Заведующий хозяйством, комбинезон
+loadout-group-quartermaster-neck = Заведующий хозяйством, шея
+loadout-group-quartermaster-outerclothing = Заведующий хозяйством, верхняя одежда
+loadout-group-quartermaster-shoes = Заведующий хозяйством, обувь
 
 loadout-group-cargo-technician-head = Грузчик, голова
 loadout-group-cargo-technician-jumpsuit = Грузчик, комбинезон

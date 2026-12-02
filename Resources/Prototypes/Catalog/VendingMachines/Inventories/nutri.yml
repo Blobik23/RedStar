@@ -9,11 +9,12 @@
       HydroponicsToolClippers: 4
       HydroponicsToolScythe: 4
       HydroponicsToolHatchet: 4
+      PlantAnalyzer: 4
+      ApiaryAnalyzer: 4 # RS14
       PlantBag: 3
       Bucket: 3
       MortarAndPestle: 1
       HandheldJuicer: 1
-    # TODO: Plant analyzer.
   - name: vending-machine-category-chemicals
     icon: { entity: ChemistryBottleRobustHarvest }
     startingInventory:
@@ -22,6 +23,7 @@
       PestSpray: 20
       ChemistryBottleRobustHarvest: 3
       ChemistryBottleEZNutrient: 3
+      ReagentContainerMutagenicFertilizer: 3
     contrabandInventory:
       ChemistryBottleUnstableMutagen: 1
       Joint: 1

@@ -3,10 +3,14 @@
   name: guide-entry-science
   text: "/ServerInfo/Guidebook/Science/Science.xml"
   children:
-  - Technologies
   - AnomalousResearch
   - Xenoarchaeology
+  - Technologies
   - Robotics
+  # RS14-start
+  - GeneticCatalogue
+  - GeneticMutations
+  # RS14-end
 
 - type: guideEntry
   id: Technologies

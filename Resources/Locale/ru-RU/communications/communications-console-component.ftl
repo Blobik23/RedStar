@@ -13,13 +13,12 @@ comms-console-confirm-alert-level-button = Подтвердить
 comms-console-call-button-label = Вызвать
 comms-console-recall-button-label = Отозвать
 comms-console-shuttle-status-label = Время прибытия
-comms-console-shuttle-controls-header = УПРАВЛЕНИЕ ЭВУКАЦИОННЫМ ШАТТЛОМ
+comms-console-shuttle-controls-header = УПРАВЛЕНИЕ ЭВАКУАЦИОННЫМ ШАТТЛОМ
 comms-console-alert-current-level-header = Уровень угрозы
 comms-console-station-announcements-header = Объявление станции
 comms-console-station-broadcast-header = Трансляция станции
 comms-console-announce-tab-title = Связь
 comms-console-broadcast-tab-title = Экран
-comms-console-char-limit = { $count }/{ $max }
 
 # Popup
 comms-console-permission-denied = В доступе отказано
@@ -28,7 +27,6 @@ comms-console-message-too-long = Сообщение слишком длинно�
 comms-console-message-cannot-send = Связь временно отключена
 
 # Placeholder values
-comms-console-announcement-sent-by = Отправитель
 comms-console-announcement-unknown-sender = Неизвестный
 
 # Comms console variant titles
@@ -47,3 +45,4 @@ comms-console-level-Red-flavour-label = Сохраняйте бдительно�
 comms-console-level-Gamma-flavour-label = Рекомендуется проявлять крайнюю осторожность
 comms-console-level-Delta-flavour-label = Удачи :)
 comms-console-level-Epsilon-flavour-label = Контракты расторгнуты
+comms-console-level-Unknown-flavour-label = Сохраняйте бдительность

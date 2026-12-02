@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Shared.Administration.Logs;
+using Content.Shared._RedStar.Records; // RS14
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
 using Content.Shared.Humanoid;
@@ -215,6 +216,11 @@ namespace Content.Server.Database
             profile.Species = humanoid.Species;
             profile.TTSVoice = humanoid.TTSVoice; // Corvax-TTS
             profile.Age = humanoid.Age;
+            profile.Height = humanoid.Height; // RS14
+            // RS14-start
+            var dossierNode = _serialization.WriteValue(humanoid.Dossier, alwaysWrite: true, notNullableOverride: true);
+            profile.Dossier = JsonSerializer.SerializeToDocument(dossierNode.ToJsonNode());
+            // RS14-end
             profile.Sex = humanoid.Sex.ToString();
             profile.Voice = humanoid.Voice.ToString();
             profile.Gender = humanoid.Gender.ToString();
@@ -308,11 +314,12 @@ namespace Content.Server.Database
                     x.PlayerId,
                     x.Tier,
                     x.OocColor,
-                    x.GhostColor))
+                    x.GhostColor,
+                    x.DiscordManaged))
                 .SingleOrDefaultAsync();
         }
 
-        public async Task SetSponsorTierAsync(NetUserId userId, string tier)
+        public async Task SetSponsorTierAsync(NetUserId userId, string tier, bool discordManaged = false)
         {
             await using var db = await GetDb();
 
@@ -325,6 +332,7 @@ namespace Content.Server.Database
                 {
                     PlayerId = userId.UserId,
                     Tier = tier,
+                    DiscordManaged = discordManaged,
                 };
 
                 db.DbContext.Sponsor.Add(sponsor);
@@ -332,6 +340,7 @@ namespace Content.Server.Database
             else
             {
                 sponsor.Tier = tier;
+                sponsor.DiscordManaged = discordManaged;
             }
 
             await db.DbContext.SaveChangesAsync();

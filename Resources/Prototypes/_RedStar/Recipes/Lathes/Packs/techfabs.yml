@@ -3,9 +3,25 @@
 - type: latheRecipePack
   id: SharedBoardsStatic
   recipes:
-  - ProtolatheMachineCircuitboard
-  - AutolatheMachineCircuitboard
-  - CircuitImprinterMachineCircuitboard
+  - CutterMachineCircuitboard
+  - SheetifierMachineCircuitboard
+
+- type: latheRecipePack
+  id: XenobiologyToolsStatic
+  recipes:
+  - BiopsyTool
+  - PetriDish
+  - GeneticVial
+
+- type: latheRecipePack
+  id: GeneticsToolsStatic
+  recipes:
+  - HandheldGeneticAnalyzer
+
+- type: latheRecipePack
+  id: BeekeepingStatic
+  recipes:
+  - ApiaryAnalyzer
 
 - type: latheRecipePack
   id: MiningToolsStatic
@@ -21,11 +37,24 @@
 ## Dynamic
 
 - type: latheRecipePack
+  id: XenobiologyBoards
+  recipes:
+  - GeneticSequencerCircuitboard
+  - SampleStabilizerCircuitboard
+  - MutagenicInjectorCircuitboard
+  - GrowingVatCircuitboard
+
+- type: latheRecipePack
+  id: GeneticsBoards
+  recipes:
+  - GeneticChamberCircuitboard
+  - GeneticsConsoleCircuitboard
+
+- type: latheRecipePack
   id: SharedBoards
   recipes:
   - TurboItemRechargerCircuitboard
   - FlatpackerMachineCircuitboard
-  - SheetifierMachineCircuitboard
   - PowerCageRechargerCircuitboard
 
 - type: latheRecipePack

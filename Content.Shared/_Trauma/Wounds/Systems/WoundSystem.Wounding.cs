@@ -1,0 +1,693 @@
+using Content.Shared._Trauma.Common.Thresholds;
+using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using Content.Shared._Trauma.Body;
+using Content.Shared._Trauma.Common.Body;
+using Content.Shared._Trauma.Common.Damage;
+using Content.Shared._Trauma.Common.DoAfter;
+using Content.Shared._Trauma.Common.Healing;
+using Content.Shared._Trauma.Common.Medical;
+using Content.Shared._Trauma.Common.Wounds;
+using Content.Shared._Trauma.Traumas;
+using Content.Shared.Body;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
+using Content.Shared.Random.Helpers;
+using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
+
+namespace Content.Shared._Trauma.Wounds;
+
+public sealed partial class WoundSystem
+{
+    [Dependency] private BodyStatusSystem _bodyStatus = default!;
+
+    private static readonly EntProtoId BluntWound = "WoundBlunt";
+
+    private const string WoundContainerId = "Wounds";
+    public static readonly ProtoId<DamageTypePrototype> Blunt = "Blunt";
+    public static readonly ProtoId<DamageGroupPrototype> Brute = "Brute";
+    public static readonly ProtoId<OrganCategoryPrototype> HeadCategory = "Head";
+
+    #region Event Handling
+
+    [SubscribeLocalEvent]
+    private void OnWoundableInit(Entity<WoundableComponent> ent, ref ComponentInit args)
+    {
+        ent.Comp.Wounds = _container.EnsureContainer<Container>(ent, WoundContainerId);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnWoundRemoved(Entity<WoundComponent> wound, ref EntGotRemovedFromContainerMessage args)
+    {
+        if (wound.Comp.HoldingWoundable == EntityUid.Invalid || _timing.ApplyingState)
+            return;
+
+        wound.Comp.HoldingWoundable = EntityUid.Invalid;
+        QueueDel(wound);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnWoundableInserted(Entity<WoundableComponent> parent, ref OrganInsertedIntoPartEvent args)
+    {
+        if (_timing.ApplyingState)
+            return;
+
+        if (_woundableQuery.TryComp(args.Organ, out var child))
+        {
+            if (child.WoundableSeverity == WoundableSeverity.Severed)
+            {
+                child.WoundableSeverity = WoundableSeverity.Healthy;
+                DirtyField(args.Organ, child, nameof(WoundableComponent.WoundableSeverity));
+            }
+
+            CheckWoundableSeverityThresholds(args.Organ);
+        }
+
+        if (_body.GetBody(parent.Owner) is not { } body) return;
+        _bodyStatus.UpdateStatus(body);
+        _trauma.UpdateBodyBoneAlert(body);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnWoundableRemoved(Entity<WoundableComponent> parent, ref OrganRemovedFromPartEvent args)
+    {
+        if (_timing.ApplyingState ||
+            !TryComp<WoundableComponent>(args.Organ, out var child))
+            return;
+
+        child.WoundableSeverity = WoundableSeverity.Severed;
+        DirtyField(args.Organ, child, nameof(WoundableComponent.WoundableSeverity));
+
+        if (_body.GetBody(parent.Owner) is {} body)
+            _trauma.UpdateBodyBoneAlert(body);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnWoundableRemoveAttempt(Entity<WoundableComponent> ent, ref OrganRemoveAttemptEvent args)
+    {
+        if (!ent.Comp.CanRemove)
+            args.Cancelled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void HealWoundsOnWoundableAttempt(Entity<WoundableComponent> woundable, ref WoundHealAttemptOnWoundableEvent args)
+    {
+        if (woundable.Comp.WoundableSeverity == WoundableSeverity.Severed)
+            args.Cancelled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCheckPartWounded(Entity<WoundableComponent> ent, ref CheckPartWoundedEvent args)
+    {
+        foreach (var wound in GetWoundableWounds(ent.AsNullable()))
+        {
+            if (wound.Comp.WoundSeverity == WoundSeverity.Healed)
+                continue;
+
+            if (!args.DamageKeys.Contains(wound.Comp.DamageType))
+                continue;
+
+            args.Wounded = true;
+            return;
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCheckPartBleeding(Entity<WoundableComponent> ent, ref CheckPartBleedingEvent args)
+    {
+        foreach (var wound in GetWoundableWounds(ent.AsNullable()))
+        {
+            if (!_bleedQuery.TryComp(wound, out var bleeds) || !bleeds.IsBleeding)
+                continue;
+
+            args.Bleeding = true;
+            return;
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnHealBleedingWounds(Entity<WoundableComponent> ent, ref HealBleedingWoundsEvent args)
+    {
+        TryHealBleedingWounds(ent.AsNullable(), args.BloodlossModifier, out var bleedStop);
+        args.BleedStopAbility = bleedStop;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnWoundSeverityChanged(Entity<WoundComponent> ent, ref WoundSeverityChangedEvent args)
+    {
+        if (args.NewSeverity != WoundSeverity.Healed)
+            return;
+
+        RemoveWound(ent);
+    }
+
+    [SubscribeLocalEvent(after: [typeof(DamageableSystem)])]
+    private void OnDamageDealt(Entity<WoundableComponent> ent, ref DamageDealtEvent args)
+    {
+        if (!ent.Comp.AllowWounds)
+            return;
+
+        var part = ent.AsNullable();
+        foreach (var (damageType, damageValue) in args.ModifiedDamage.DamageDict)
+        {
+            if (damageValue == 0)
+                continue;
+
+            if (damageValue < 0)
+            {
+                TryHealWoundsOfType(part, -damageValue, damageType, out _, ignoreBlockers: args.IgnoreBlockers);
+            }
+            else
+            {
+                var id = args.Damage.GetWoundId(damageType);
+                if (!IsWoundPrototypeValid(id))
+                    continue;
+
+                var multiplier = args.Damage.WoundSeverityMultipliers.GetValueOrDefault(damageType, 1);
+                TryInduceWound(part,
+                    args.Damage.GetWoundId(damageType),
+                    damageValue * multiplier,
+                    out _,
+                    damageType: damageType,
+                    user: args.Origin);
+            }
+        }
+
+        UpdateWoundableIntegrity(part);
+        CheckWoundableSeverityThresholds(part);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnDamageSet(Entity<WoundableComponent> ent, ref DamageSetEvent args)
+    {
+        if (!ent.Comp.AllowWounds)
+            return;
+
+        var part = ent.AsNullable();
+
+        // DamageSetEvent sets all damage types to a single scalar value (args.Damage).
+        // Re-induce wounds for every tracked damage type at the new uniform value.
+        var value = args.Damage;
+        var damage = _damageable.GetAllDamage(ent.Owner);
+        foreach (var type in damage.DamageDict.Keys)
+        {
+            var mul = damage.WoundSeverityMultipliers.GetValueOrDefault(type, 1);
+            TryInduceWound(part, type.Id, value * mul, out _);
+        }
+
+        UpdateWoundableIntegrity(part);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnModifyDoAfterDelay(Entity<HandOrganComponent> ent, ref BodyRelayedEvent<ModifyDoAfterDelayEvent> args)
+    {
+        var ev = args.Args;
+        RaiseLocalEvent(ent, ref ev);
+        args.Args = ev;
+    }
+
+    #endregion
+
+    #region Public API
+
+    /// <summary>
+    /// Finds the damage group containing the requested damage type.
+    /// </summary>
+    public ProtoId<DamageGroupPrototype>? GetDamageGroupByType([ForbidLiteral] ProtoId<DamageTypePrototype> id)
+    {
+        foreach (var group in ProtoMan.EnumeratePrototypes<DamageGroupPrototype>())
+        {
+            if (group.DamageTypes.Contains(id))
+                return group.ID;
+        }
+
+        return null;
+    }
+
+    private static EntProtoId ResolveWoundId(EntProtoId id)
+    {
+        return id.Id == Blunt.Id ? BluntWound : id;
+    }
+
+    /// <summary>
+    /// Attempts to apply severity to a wound of the requested type on the part.
+    /// </summary>
+    public bool TryInduceWound(
+        Entity<WoundableComponent?> part,
+        [ForbidLiteral] EntProtoId id,
+        FixedPoint2 severity,
+        [NotNullWhen(true)] out Entity<WoundComponent>? woundInduced,
+        [ForbidLiteral] ProtoId<DamageGroupPrototype>? damageGroup = null,
+        ProtoId<DamageTypePrototype>? damageType = null,
+        EntityUid? user = null)
+    {
+        if (id.Id == Blunt.Id || id == BluntWound)
+            damageType ??= Blunt;
+
+        id = ResolveWoundId(id);
+        woundInduced = null;
+        if (severity <= FixedPoint2.Zero || !_woundableQuery.Resolve(part, ref part.Comp))
+            return false;
+
+        if (TryContinueWound(part, id, severity, out woundInduced, user))
+            return true;
+
+        damageGroup ??= GetDamageGroupByType(damageType ?? id.Id);
+
+        return damageGroup != null && TryCreateWound(
+            part,
+            id,
+            severity,
+            out woundInduced,
+            damageGroup.Value);
+    }
+
+    /// <summary>
+    /// Opens a new wound on a requested woundable.
+    /// </summary>
+    /// <param name="part">The bodypart.</param>
+    /// <param name="id">Wound prototype.</param>
+    /// <param name="severity">Severity for wound to apply.</param>
+    /// <param name="woundCreated">The wound that was created</param>
+    /// <param name="damageGroup">Damage group.</param>
+    public bool TryCreateWound(
+        Entity<WoundableComponent?> part,
+        [ForbidLiteral] EntProtoId id,
+        FixedPoint2 severity,
+        [NotNullWhen(true)] out Entity<WoundComponent>? woundCreated,
+        ProtoId<DamageGroupPrototype>? damageGroup)
+    {
+        id = ResolveWoundId(id);
+        woundCreated = null;
+
+        // allows 0 severity wounds for dismemberment traumas to exist
+        if (severity < FixedPoint2.Zero ||
+            TerminatingOrDeleted(part) ||
+            !_timing.IsFirstTimePredicted ||
+            !IsWoundPrototypeValid(id) ||
+            !_woundableQuery.Resolve(part, ref part.Comp) ||
+            !part.Comp.AllowWounds)
+            return false;
+
+        var wound = PredictedSpawnInContainerOrDrop(id, part, WoundContainerId);
+        var comp = _query.Comp(wound);
+        comp.HoldingWoundable = part.Owner;
+        comp.DamageGroup = damageGroup;
+        DirtyFields(wound, comp, null, nameof(WoundComponent.HoldingWoundable), nameof(WoundComponent.DamageGroup));
+
+        SetWoundSeverity((wound, comp), severity);
+
+        var ev = new WoundAddedEvent(comp, part.Comp);
+        RaiseLocalEvent(wound, ref ev);
+
+        woundCreated = (wound, comp);
+        return true;
+    }
+
+    /// <summary>
+    /// Continues wound with specific type, if there's any. Adds severity to it basically.
+    /// </summary>
+    /// <param name="part">Woundable bodypart</param>
+    /// <param name="id">Wound entity's ID.</param>
+    /// <param name="severity">Severity to apply.</param>
+    /// <param name="woundContinued">The wound the severity was applied to, if any</param>
+    /// <param name="user"></param>
+    /// <returns>Returns true, if wound was continued.</returns>
+    public bool TryContinueWound(
+        Entity<WoundableComponent?> part,
+        [ForbidLiteral] EntProtoId id,
+        FixedPoint2 severity,
+        [NotNullWhen(true)] out Entity<WoundComponent>? woundContinued,
+        EntityUid? user = null)
+    {
+        id = ResolveWoundId(id);
+        woundContinued = null;
+        if (severity == FixedPoint2.Zero ||
+            !IsWoundPrototypeValid(id))
+            return false;
+
+        foreach (var wound in GetWoundableWounds(part))
+        {
+            if (Prototype(wound)?.ID is not { } woundId ||
+                id != woundId || wound.Comp.IsScar)
+                continue;
+
+            ChangeWoundSeverity(wound, severity, part.Comp, user);
+            woundContinued = wound;
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Sets severity of a wound, returning the change from the previous severity.
+    /// </summary>
+    /// <param name="wound">Wound to which severity is applied.</param>
+    /// <param name="severity">Severity to set.</param>
+    /// <param name="woundable"></param>
+    /// <param name="user"></param>
+    public FixedPoint2 SetWoundSeverity(Entity<WoundComponent> wound,
+        FixedPoint2 severity,
+        WoundableComponent? woundable = null,
+        EntityUid? user = null)
+    {
+        var change = FixedPoint2.Zero;
+        var part = wound.Comp.HoldingWoundable;
+        if (!_woundableQuery.Resolve(wound.Comp.HoldingWoundable, ref woundable))
+            return change;
+
+        var old = wound.Comp.WoundSeverityPoint;
+        var requested = severity - old;
+
+        var upperLimit = woundable.IntegrityCap;
+        severity = FixedPoint2.Clamp(severity, 0, upperLimit);
+
+        if (severity != old)
+        {
+            change = severity - old;
+            wound.Comp.WoundSeverityPoint = severity;
+            DirtyField(wound, wound.Comp, nameof(WoundComponent.WoundSeverityPoint));
+        }
+
+        if (severity > old &&
+            wound.Comp.MangleSeverity != null &&
+            HasWoundsExceedingMangleSeverity(part))
+        {
+            _trauma.ApplyMangledTraumas((part, woundable), wound.Owner, severity, user);
+        }
+
+        WoundSeverityChanged(wound, old, requested);
+
+        CheckSeverityThresholds(wound, (part, woundable));
+
+        UpdateWoundableIntegrity(part);
+        CheckWoundableSeverityThresholds(part);
+        return change;
+    }
+
+    /// <summary>
+    /// Increases a wound's severity by an amount.
+    /// </summary>
+    /// <param name="wound">Wound to which severity is applied.</param>
+    /// <param name="severity">Severity to add.</param>
+    /// <param name="woundable"></param>
+    /// <param name="user"></param>
+    public FixedPoint2 ChangeWoundSeverity(
+        Entity<WoundComponent> wound,
+        FixedPoint2 severity,
+        WoundableComponent? woundable = null,
+        EntityUid? user = null)
+    {
+        return SetWoundSeverity(wound, wound.Comp.WoundSeverityPoint + severity, woundable, user);
+    }
+
+    /// <summary>
+    /// Amputates (not destroys) an entity's body part if conditions are met.
+    /// </summary>
+    /// <param name="parent">Parent of the woundable entity. Yes.</param>
+    /// <param name="part">The vulnerable body part</param>
+    /// <param name="user"></param>
+    public bool AmputateWoundable(Entity<WoundableComponent?> parent, Entity<WoundableComponent?> part, EntityUid? user = null)
+    {
+        if (_timing.ApplyingState ||
+            !_woundableQuery.Resolve(parent, ref parent.Comp) ||
+            !_woundableQuery.Resolve(part, ref part.Comp) ||
+            _body.GetBody(parent) is not {} body ||
+            _body.GetBody(part) != body ||
+            !_body.RemoveOrgan(body, part.Owner))
+            return false;
+
+        _audio.PlayPredicted(part.Comp.WoundableDelimbedSound, body, user);
+
+        var ampEv = new BeforeAmputationDamageEvent();
+        RaiseLocalEvent(body, ref ampEv);
+
+        if (!ampEv.Cancelled && part.Comp.DamageOnAmputate is {} damage)
+            _damageable.ChangeDamage(parent.Owner, damage);
+
+        if (parent.Comp.CanBleed)
+        {
+            foreach (var wound in GetWoundableWounds(parent))
+            {
+                if (!_bleedQuery.TryComp(wound, out var bleeds))
+                    continue;
+
+                bleeds.BleedingAmount += 20f;
+                bleeds.IsBleeding = true;
+                DirtyFields(wound, bleeds, null,
+                    nameof(BleedInflicterComponent.BleedingAmount),
+                    nameof(BleedInflicterComponent.IsBleeding));
+            }
+        }
+
+        var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(part));
+        _throwing.TryThrow(
+            part.Owner,
+            rand.NextAngle().ToWorldVec() * rand.NextFloat(0.8f, 5f),
+            rand.NextFloat(0.5f, 1f),
+            pushbackRatio: 0.3f
+        );
+
+        return true;
+    }
+
+    #endregion
+
+    #region Private API
+
+    private void WoundSeverityChanged(Entity<WoundComponent> wound, FixedPoint2 old, FixedPoint2 requested)
+    {
+        var total = wound.Comp.WoundSeverityPoint;
+        var ev = new WoundSeverityPointChangedEvent(wound.Comp, old, total, requested);
+        RaiseLocalEvent(wound, ref ev);
+    }
+
+    /// <summary>
+    /// Updates the woundable integrity based on the sum of its wounds.
+    /// </summary>
+    public void UpdateWoundableIntegrity(Entity<WoundableComponent?> part)
+    {
+        if (!_woundableQuery.Resolve(part, ref part.Comp) || part.Comp.Wounds == default) // it can be null while applying state if the entity is entering pvs right now
+            return;
+
+        var damage = FixedPoint2.Zero;
+        foreach (var wound in part.Comp.Wounds.ContainedEntities)
+        {
+            var woundComp = _query.Comp(wound);
+            if (woundComp.IsScar)
+                continue;
+
+            damage += woundComp.WoundSeverityPoint;
+        }
+
+        var newIntegrity = FixedPoint2.Clamp(part.Comp.IntegrityCap - damage, 0, part.Comp.IntegrityCap);
+        if (newIntegrity == part.Comp.Integrity)
+            return;
+
+        part.Comp.Integrity = newIntegrity;
+        DirtyField(part, part.Comp, nameof(WoundableComponent.Integrity));
+    }
+
+    private void RemoveWound(EntityUid wound)
+    {
+        if (!_query.TryComp(wound, out var comp)) return;
+
+        // We prevent removal if theres at least one wound holding traumas left.
+        foreach (var trauma in _trauma.GetAllWoundTraumas(wound))
+        {
+            if (trauma.Comp.BlocksHealing) return;
+        }
+
+        if (comp.HoldingWoundable != EntityUid.Invalid &&
+            _woundableQuery.TryComp(comp.HoldingWoundable, out var woundable))
+        {
+            if (_container.Remove(wound, woundable.Wounds, reparent: false, force: true)) return;
+        }
+
+        QueueDel(wound);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnTraumaBeingRemoved(Entity<WoundComponent> ent, ref TraumaBeingRemovedEvent args)
+    {
+        if (ent.Comp.WoundSeverity == WoundSeverity.Healed)
+            RemoveWound(ent); // Remove wound method will perform the check on if there are any other wounds pending treatment
+    }
+
+    [SubscribeLocalEvent]
+    private void OnDecapitate(Entity<BodyComponent> ent, ref DecapitateEvent args)
+    {
+        if (!args.Handled &&
+            _body.GetOrgan(ent, HeadCategory) is {} head &&
+            _part.GetParentPart(head) is { } parent)
+        {
+            args.Handled = AmputateWoundable(parent, head, args.User);
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCauterized(Entity<BodyComponent> ent, ref CauterizedEvent args)
+    {
+        TryHealMostSevereBleedingWoundables(ent, (float) args.Amount, out _, ent.Comp);
+    }
+
+    private void CheckSeverityThresholds(Entity<WoundComponent> wound,
+        Entity<WoundableComponent?> part)
+    {
+        if (!_woundableQuery.Resolve(part, ref part.Comp))
+            return;
+
+        var nearestSeverity = wound.Comp.WoundSeverityPoint > 0
+            ? WoundSeverity.Minor
+            : wound.Comp.WoundSeverity;
+        var scale = part.Comp.IntegrityCap / 100;
+        FixedPoint2? nearestThreshold = null;
+        foreach (var (severity, value) in _woundThresholds)
+        {
+            var scaledThreshold = value * scale;
+            if (wound.Comp.WoundSeverityPoint < scaledThreshold ||
+                nearestThreshold >= scaledThreshold ||
+                severity == WoundSeverity.Healed && wound.Comp.WoundSeverityPoint > 0)
+                continue;
+
+            nearestSeverity = severity;
+            nearestThreshold = scaledThreshold;
+        }
+
+        if (nearestSeverity == wound.Comp.WoundSeverity)
+            return;
+
+        var ev = new WoundSeverityChangedEvent(wound.Comp.WoundSeverity, nearestSeverity);
+        wound.Comp.WoundSeverity = nearestSeverity;
+        DirtyField(wound, wound.Comp, nameof(WoundComponent.WoundSeverity));
+        RaiseLocalEvent(wound, ref ev);
+    }
+
+    /// <summary>
+    /// Checks if the current integrity crosses any severity thresholds and updates accordingly
+    /// </summary>
+    private void CheckWoundableSeverityThresholds(Entity<WoundableComponent?> part)
+    {
+        if (!_woundableQuery.Resolve(part, ref part.Comp))
+            return;
+
+        if (part.Comp.WoundableSeverity == WoundableSeverity.Severed)
+            return;
+
+        var nearestSeverity = part.Comp.Thresholds.Count > 0 && part.Comp.Integrity >= part.Comp.IntegrityCap
+            ? WoundableSeverity.Healthy
+            : SeverityThresholds.Nearest(part.Comp.Thresholds, part.Comp.Integrity, part.Comp.WoundableSeverity);
+
+        if (nearestSeverity == part.Comp.WoundableSeverity)
+            return;
+
+        part.Comp.WoundableSeverity = nearestSeverity;
+        DirtyField(part, part.Comp, nameof(WoundableComponent.WoundableSeverity));
+
+        if (_body.GetBody(part.Owner) is {} body)
+            _bodyStatus.UpdateStatus(body);
+    }
+
+    #endregion
+
+    #region Helpers
+
+    /// <summary>
+    /// Validates the wound prototype based on the given prototype ID.
+    /// Checks if the specified prototype ID corresponds to a valid EntityPrototype in the collection,
+    /// ensuring it contains the necessary WoundComponent.
+    /// </summary>
+    /// <returns>True if the wound prototype is valid, otherwise false.</returns>
+    private bool IsWoundPrototypeValid([ForbidLiteral] EntProtoId id)
+        => ProtoMan.TryIndex(id, out var proto)
+            && proto.HasComp(_woundName);
+
+    /// <summary>
+    /// Collects the wound severity state of each woundable body-part category.
+    /// </summary>
+    public Dictionary<ProtoId<OrganCategoryPrototype>, WoundableSeverity> GetWoundableStatesOnBody(EntityUid body)
+    {
+        var result = SeveredStates();
+        foreach (var part in _body.GetOrgans<WoundableComponent>(body))
+        {
+            if (_body.GetCategory(part.Owner) is {} category)
+                result[category] = part.Comp.WoundableSeverity;
+        }
+
+        return result;
+    }
+
+    private static Dictionary<ProtoId<OrganCategoryPrototype>, WoundableSeverity> SeveredStates()
+    {
+        var result = new Dictionary<ProtoId<OrganCategoryPrototype>, WoundableSeverity>();
+        foreach (var part in BodySystem.BodyParts)
+        {
+            result[part] = WoundableSeverity.Severed;
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Get a snapshot of the wounds present on a specific woundable.
+    /// The returned list is a fresh copy owned by the caller, so it is safe to modify it
+    /// or to change/remove wounds while iterating over it.
+    /// </summary>
+    /// <param name="part">The woundable to get wounds of</param>
+    /// <returns>A new list with all wounds of the woundable</returns>
+    public List<Entity<WoundComponent>> GetWoundableWounds(Entity<WoundableComponent?> part)
+    {
+        if (!_woundableQuery.Resolve(part, ref part.Comp) || part.Comp.Wounds is not { } container)
+            return [];
+
+        var wounds = new List<Entity<WoundComponent>>(container.Count);
+        foreach (var wound in container.ContainedEntities)
+        {
+            if (_query.TryComp(wound, out var woundComp))
+                wounds.Add((wound, woundComp));
+        }
+        return wounds;
+    }
+
+    /// <summary>
+    /// Checks for wounds on an entity that have exceeded their MangleSeverity threshold
+    /// </summary>
+    public bool HasWoundsExceedingMangleSeverity(Entity<WoundableComponent?> part)
+        => GetWoundableWounds(part)
+            .Any(wound =>
+                wound.Comp.MangleSeverity != null &&
+                wound.Comp.WoundSeverity >= wound.Comp.MangleSeverity);
+
+    /// <summary>
+    /// Returns the sum of the severity points of all wounds on this woundable.
+    /// </summary>
+    /// <param name="part">The woundable bodypart</param>
+    /// <param name="damageGroup">If set, only wounds of this damage group are counted</param>
+    /// <param name="healable">If true, only wounds that can currently be healed are counted</param>
+    /// <param name="ignoreBlockers">Whether healing blockers are ignored when checking if a wound is healable</param>
+    /// <returns>The severity sum</returns>
+    public FixedPoint2 GetWoundableSeverityPoint(
+        Entity<WoundableComponent?> part,
+        string? damageGroup = null,
+        bool healable = false,
+        bool ignoreBlockers = false)
+    {
+        var sum = FixedPoint2.Zero;
+        foreach (var wound in GetWoundableWounds(part))
+        {
+            if (damageGroup != null && wound.Comp.DamageGroup != damageGroup)
+                continue;
+
+            if (healable && !CanHealWound(wound, ignoreBlockers))
+                continue;
+
+            sum += wound.Comp.WoundSeverityPoint;
+        }
+
+        return sum;
+    }
+
+    #endregion
+}

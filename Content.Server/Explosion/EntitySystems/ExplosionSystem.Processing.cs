@@ -327,7 +327,6 @@ public sealed partial class ExplosionSystem
 
         foreach (var (uid, xform) in state.Item1)
         {
-            processed.Add(uid);
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
         }
 
@@ -359,7 +358,10 @@ public sealed partial class ExplosionSystem
         {
             // parented directly to the map, use local position
             if (state.GridBox.Contains(Vector2.Transform(xform.LocalPosition, state.InvSpaceMatrix)))
+            {
+                state.Processed.Add(uid);
                 state.List.Add((uid, xform));
+            }
 
             return true;
         }
@@ -367,7 +369,10 @@ public sealed partial class ExplosionSystem
         // finally check if it intersects our tile
         var wpos = state.System.GetWorldPosition(xform);
         if (state.GridBox.Contains(Vector2.Transform(wpos, state.InvSpaceMatrix)))
+        {
+            state.Processed.Add(uid);
             state.List.Add((uid, xform));
+        }
 
         return true;
     }
@@ -452,7 +457,12 @@ public sealed partial class ExplosionSystem
                     continue;
 
                 // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
-                _damageableSystem.ChangeDamage((entity, damageable), damage);
+                // RS14-start
+                if (TryComp<Content.Shared.Body.BodyComponent>(entity, out var body) && _bodyParts.GetRootPart(entity) != null)
+                    DamageBody((entity, body), originalDamage, id);
+                else
+                    _damageableSystem.ChangeDamage((entity, damageable), damage);
+                // RS14-end
 
                 if (_actorQuery.HasComp(entity))
                 {
@@ -800,6 +810,7 @@ sealed class Explosion
                            * _damageable.UniversalExplosionDamageModifier
                            * _damageable.UniversalAllDamageModifier;
             _currentDamage = ExplosionType.DamagePerIntensity * modifier;
+            _system.ModifyWoundSeverities(_currentDamage); // RS14
 
             // only throw if either the explosion is small, or if this is the outer ring of a large explosion.
             var doThrow = Area < _system.ThrowLimit || CurrentIteration > _tileSetIntensity.Count - 6;

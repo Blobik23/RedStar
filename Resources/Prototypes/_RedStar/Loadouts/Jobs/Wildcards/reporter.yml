@@ -1,4 +1,4 @@
-﻿# Underwear
+# Underwear
 - type: loadout
   id: UnderwearBottomBoxersReporter
   effects:
@@ -27,6 +27,3 @@
   id: UnderwearSocksReporter
   equipment:
     socks: ClothingUnderwearSocksReporter
-
-
-

@@ -20,13 +20,13 @@
   - ClothingUniformJumpsuitQMTurtleneck
   - ClothingUniformJumpskirtQMTurtleneck
   - ClothingUniformJumpsuitQMFormal
+  - ClothingUniformJumpskirtQMFormalDress
 
 - type: latheRecipePack
   id: ClothingCommand
   recipes:
   # Captain
   - ClothingHeadHatCapcap
-  - ClothingHeadCaptainHat # RS14
   - ClothingHeadHatCaptain
   - ClothingUniformJumpsuitCaptain
   - ClothingUniformJumpskirtCaptain
@@ -41,6 +41,26 @@
   - ClothingHeadHatCommandSoft
   - ClothingUniformJumpskirtCommandGeneric
   - ClothingUniformJumpsuitCommandGeneric
+
+- type: latheRecipePack
+  id: ClothingDresses
+  recipes:
+  - ClothingUniformJumpskirtBlackElegantDress
+  - ClothingUniformJumpskirtBlueElegantDress
+  - ClothingUniformJumpskirtBlueTurtleneckDress
+  - ClothingUniformJumpskirtCyanStripedDress
+  - ClothingUniformJumpskirtGreenElegantDress
+  - ClothingUniformJumpskirtGreenStripedDress
+  - ClothingUniformJumpskirtGreenTurtleneckDress
+  - ClothingUniformJumpskirtOrangeStripedDress
+  - ClothingUniformJumpskirtPinkStripedDress
+  - ClothingUniformJumpskirtPurpleElegantDress
+  - ClothingUniformJumpskirtPurpleTurtleneckDress
+  - ClothingUniformJumpskirtRedElegantDress
+  - ClothingUniformJumpskirtRedStripedDress
+  - ClothingUniformJumpskirtRedTurtleneckDress
+  - ClothingUniformJumpskirtYellowOldDress
+  - ClothingUniformJumpskirtYellowTurtleneckDress
 
 - type: latheRecipePack
   id: ClothingEngineering
@@ -92,7 +112,6 @@
   - ClothingUniformJumpskirtDetective
   - ClothingHeadHatBeretHoS
   - ClothingHeadHatHoshat
-  - ClothingHeadHatCapHoS # RS14
   - ClothingUniformJumpsuitHoS
   - ClothingUniformJumpskirtHoS
   - ClothingUniformJumpsuitHosFormal
@@ -141,6 +160,7 @@
   - ClothingUniformJumpskirtMime
   - ClothingUniformJumpsuitMusician
   - ClothingUniformJumpsuitTramDriver
+  - ClothingUniformJumpskirtTramDriver
 
 - type: latheRecipePack
   id: WinterCoats

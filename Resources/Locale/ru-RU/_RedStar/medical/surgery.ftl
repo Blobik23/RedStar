@@ -1,0 +1,17 @@
+body-part-burst-finished = {$burst} вырывается из тела {$victim}!
+body-part-burst-starting = Вы начинаете выбираться из части тела «{$part}» существа {$victim}!
+surgery-error-laying = Пациент должен лежать!
+surgery-error-self-surgery = Вы не можете оперировать себя!
+surgery-tool-match-light = Сначала зажгите спичку!
+surgery-tool-match-replace = Возьмите новую спичку!
+surgery-tool-reload = Сначала перезарядите инструмент!
+surgery-tool-turn-on = Сначала включите инструмент!
+surgery-ui-window-parts = < Части тела
+surgery-ui-window-steps = < Этапы
+surgery-ui-window-steps-error-armor = Сначала снимите одежду, закрывающую место операции!
+surgery-ui-window-surgeries = < Операции
+surgery-ui-window-title = Хирургия
+surgery-verb-message = Начать хирургическую операцию.
+surgery-verb-text = Начать операцию
+trauma-surgery-title-part = Хирургия - {$part}
+trauma-surgery-title-procedure = Хирургия - {$part}, {$surgery}

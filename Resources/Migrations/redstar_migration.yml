@@ -1,4 +1,4 @@
-﻿# This is a basic dictionary that maps old entity prototype ids to new ids. This only works for entity prototypes, and
+# This is a basic dictionary that maps old entity prototype ids to new ids. This only works for entity prototypes, and
 # is intended to allow maps to load without having to manually edit them. An empty or "null" string results in the
 # entity getting deleted.
 
@@ -96,3 +96,36 @@ PilotPDA: null
 
 # 2026-09-16
 StationGoalPaper: null
+
+# 2026-10-02
+SpawnMobWatcherPride: SpawnMobWatcherLavaland
+
+# 2026-10-05
+PottedPlantAlt7: PottedPlantAlt5
+PottedPlantAlt8: PottedPlantAlt6
+
+# 2026-10-20
+CellSequencer: GeneticSequencer
+CellSequencerCircuitboard: GeneticSequencerCircuitboard
+CellularFusion: SampleStabilizer
+CellularFusionCircuitboard: SampleStabilizerCircuitboard
+MutagenicCellInjector: MutagenicInjector
+MutagenicCellInjectorCircuitboard: MutagenicInjectorCircuitboard
+
+# 2026-10-23
+TechDiskComputerCircuitboard: ResearchPointDiskTerminalCircuitboard
+ComputerTechnologyDiskTerminal: ComputerResearchPointDiskTerminal
+
+# 2026-11-18
+Autolathe: null
+Protolathe: null
+CircuitImprinter: null
+AutolatheMachineCircuitboard: null
+ProtolatheMachineCircuitboard: null
+CircuitImprinterMachineCircuitboard: null
+AutolatheHyperConvection: null
+ProtolatheHyperConvection: null
+CircuitImprinterHyperConvection: null
+AutolatheHyperConvectionMachineCircuitboard: null
+ProtolatheHyperConvectionMachineCircuitboard: null
+CircuitImprinterHyperConvectionMachineCircuitboard: null

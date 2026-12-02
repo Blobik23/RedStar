@@ -138,6 +138,7 @@
     - ServiceStatic
     - PowerCellsStatic
     - ElectronicsStatic
+    - HydroponicsStatic
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SecurityAmmoStatic
@@ -195,28 +196,22 @@
     runningState: building
     unlitIdleState: unlit
     unlitRunningState: unlit-building
-    # RS14-start - Department recipes are handled by techfabs.
-    # staticPacks:
-    # - ChemistryStatic
-    # - SurgeryStatic
-    # RS14-end
+    staticPacks:
+    - ChemistryStatic
+    - SurgeryStatic
     dynamicPacks:
-    # RS14-start - Department recipes are handled by techfabs.
-    # - AdvancedTools
-    # - ScienceEquipment
-    # - ScienceExplosives
-    # RS14-end
+    - AdvancedTools
+    - ScienceEquipment
+    - ScienceExplosives
     - ScienceClothing
     - PowerCells
-    # RS14-start - Department recipes are handled by techfabs.
-    # - ScienceWeapons
-    # - Mining
-    # - AtmosTools
-    # - EngineeringWeapons
-    # - Chemistry
-    # - Janitor
-    # - Instruments
-    # RS14-end
+    - ScienceWeapons
+    - Mining
+    - AtmosTools
+    - EngineeringWeapons
+    - Chemistry
+    - Janitor
+    - Instruments
     - Equipment
   - type: EmagLatheRecipes
     emagDynamicPacks:
@@ -260,31 +255,23 @@
     idleState: icon
     runningState: building
     staticPacks:
-    # RS14-start - Department boards are handled by techfabs.
-    # - ScienceBoardsStatic
-    # - ServiceBoardsStatic
-    # - CargoBoardsStatic
-    # - MedicalBoardsStatic
-    # - EngineeringBoardsStatic
-    # RS14-end
-    - SharedBoardsStatic # RS14
+    - ScienceBoardsStatic
+    - ServiceBoardsStatic
+    - CargoBoardsStatic
+    - MedicalBoardsStatic
+    - EngineeringBoardsStatic
     dynamicPacks:
-    # RS14-start - Department boards are handled by techfabs.
-    # - EngineeringBoards
-    # - CargoBoards
-    # - MedicalBoards
-    # - ServiceBoards
-    # - ScienceBoards
-    # - CameraBoards
-    # - MechBoards
-    # - ShuttleBoards
-    # RS14-end
-    - SharedBoards # RS14
-  # RS14-start - Security boards are handled by the security techfab.
-  # - type: EmagLatheRecipes
-  #   emagDynamicPacks:
-  #   - SecurityBoards
-  # RS14-end
+    - EngineeringBoards
+    - CargoBoards
+    - MedicalBoards
+    - ServiceBoards
+    - ScienceBoards
+    - CameraBoards
+    - MechBoards
+    - ShuttleBoards
+  - type: EmagLatheRecipes
+    emagDynamicPacks:
+    - SecurityBoards
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
@@ -325,11 +312,13 @@
     - RoboticsStatic
     - BorgModulesStatic
     - BorgLimbsStatic
+    - PowerCellsStatic
     dynamicPacks:
     - Robotics
     - BorgModules
     - MechParts
     - MechEquipment
+    - PowerCells
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
@@ -407,7 +396,9 @@
     - SecurityPracticeStatic
     - SecurityAmmoStatic
     - SecurityWeaponsStatic
+    - TapeRecorderStatic # RS14
     dynamicPacks:
+    - SalvageSecurityBoards
     - SalvageSecurityWeapons
     - SecurityEquipment
     - SecurityBoards
@@ -487,16 +478,19 @@
     - TopicalsStatic
     - ChemistryStatic
     - MedicalStatic
+    - GeneticsToolsStatic # RS14
     - RollerBedsStatic
     - MedicalClothingStatic
     - EmptyMedkitsStatic
     - SurgeryStatic
     dynamicPacks:
     - Chemistry
+    - GeneticsBoards # RS14
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget
-    stealGroup: MedicalTechFabCircuitboard
+    stealGroup:
+    - MedicalTechFabCircuitboard
   - type: OreSiloClient
   - type: LatheAnnouncing
     channels: [Medical]
@@ -527,6 +521,7 @@
     - ClothingCivilian
     - ClothingCargo
     - ClothingCommand
+    - ClothingDresses
     - ClothingEngineering
     - ClothingMedical
     - ClothingScience

@@ -1,3 +1,7 @@
+// RS14-start
+using Content.Shared.Body;
+using Robust.Shared.GameObjects;
+// RS14-end
 #nullable enable
 using System.Linq;
 using Content.IntegrationTests.Tests.Helpers;
@@ -10,6 +14,9 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction.Components;
+using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Medical;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -35,6 +42,19 @@ public sealed class DefibrillatorTest : InteractionTest
     private static readonly EntProtoId BedProtoId = "Bed";
     private static readonly ProtoId<DamageTypePrototype> BluntDamageTypeId = "Blunt";
 
+    // RS14-start
+    // The migrated anatomy stores injuries on its parts. Preserve the test's exact vital damage totals.
+    private void SetPatientDamage(EntityUid patient, DamageSpecifier damage)
+    {
+        var damageable = SEntMan.System<DamageableSystem>();
+        var parts = SEntMan.System<BodySystem>().GetVitalParts(patient);
+        Assert.That(parts, Is.Not.Empty);
+        foreach (var part in parts)
+            damageable.SetDamage(part, damage / parts.Count);
+        SEntMan.System<MobThresholdSystem>().VerifyThresholds(patient);
+    }
+
+    // RS14-end
     /// <summary>
     /// Kills a target mob, heals them and then revives them with a defibrillator.
     /// </summary>
@@ -50,7 +70,6 @@ public sealed class DefibrillatorTest : InteractionTest
         await SpawnTarget(TargetProtoId);
 
         var targetMobState = Comp<MobStateComponent>();
-        var targetDamageable = Comp<DamageableComponent>();
 
         // Check that the target has no damage and is not crit or dead.
         Assert.Multiple(() =>
@@ -66,7 +85,7 @@ public sealed class DefibrillatorTest : InteractionTest
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
         // Kill the target by applying blunt damage.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        await Server.WaitPost(() => SetPatientDamage(STarget.Value, deathDamage)); // RS14
         await RunTicks(3);
 
         // Check that the target is dead.
@@ -95,7 +114,7 @@ public sealed class DefibrillatorTest : InteractionTest
         });
 
         // Set the damage halfway between the crit and death thresholds so that the target can be revived.
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await Server.WaitPost(() => SetPatientDamage(STarget.Value, critDamage)); // RS14
         await RunTicks(3);
 
         // Check that the target is still dead.
@@ -128,7 +147,6 @@ public sealed class DefibrillatorTest : InteractionTest
         var bed = ToServer(await Spawn(BedProtoId));
 
         var targetMobState = Comp<MobStateComponent>();
-        var targetDamageable = Comp<DamageableComponent>();
         var targetBuckle = Comp<BuckleComponent>();
 
         await Server.WaitPost(() => buckleSystem.TryBuckle(STarget.Value, null, bed));
@@ -141,9 +159,9 @@ public sealed class DefibrillatorTest : InteractionTest
         var critDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), (critThreshold + deathThreshold) / 2);
         var deathDamage = new DamageSpecifier(ProtoMan.Index(BluntDamageTypeId), deathThreshold);
 
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), deathDamage));
+        await Server.WaitPost(() => SetPatientDamage(STarget.Value, deathDamage)); // RS14
         await RunTicks(3);
-        await Server.WaitPost(() => damageableSystem.SetDamage((STarget.Value, targetDamageable), critDamage));
+        await Server.WaitPost(() => SetPatientDamage(STarget.Value, critDamage)); // RS14
         await RunTicks(3);
         Assert.That(targetMobState.CurrentState, Is.EqualTo(MobState.Dead), "Target mob was not dead before being defibrillated.");
 
@@ -163,5 +181,46 @@ public sealed class DefibrillatorTest : InteractionTest
         var spoken = GetEvents<EntitySpokeEvent>(sDefib).Select(ev => ev.Message).ToList();
         Assert.That(spoken, Is.Not.Empty, "Defibrillator did not report on the patient.");
         Assert.That(spoken, Does.Not.Contain(loc.GetString("defibrillator-not-living")), "Defibrillator reported on the bed instead of the patient.");
+    }
+
+    /// <summary>
+    /// A glued defibrillator cannot be dropped when its user shocks themself, so it must keep both hands occupied.
+    /// </summary>
+    [Test]
+    public async Task GluedDefibrillatorSelfZapKeepsBothHandsTest()
+    {
+        await AddAtmosphere();
+
+        var defib = await PlaceInHands(DefibrillatorProtoId, enableToggleable: true);
+        var sDefib = ToServer(defib);
+
+        // Applying glue makes the held item unremoveable. Add the resulting component after pickup without depending
+        // on the chemistry interaction in this integration test.
+        await Server.WaitPost(() =>
+        {
+            var unremoveable = SEntMan.EnsureComponent<UnremoveableComponent>(sDefib);
+            unremoveable.DeleteOnDrop = false;
+            SEntMan.Dirty(sDefib, unremoveable);
+        });
+
+        var hands = SEntMan.System<SharedHandsSystem>();
+        await RunTicks(1);
+        Assert.Multiple(() =>
+        {
+            Assert.That(hands.EnumerateHeld(SPlayer).Count(), Is.EqualTo(2));
+            Assert.That(hands.EnumerateHeld(SPlayer).Count(uid => SEntMan.HasComponent<VirtualItemComponent>(uid)), Is.EqualTo(1));
+        });
+
+        var cooldown = Comp<DefibrillatorComponent>(defib).ZapDelay;
+        await RunSeconds((float) cooldown.TotalSeconds);
+
+        // Shock the user with the defibrillator.
+        await Interact(ToServer(Player), ToServer(PlayerCoords));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(hands.EnumerateHeld(SPlayer).Count(), Is.EqualTo(2));
+            Assert.That(hands.EnumerateHeld(SPlayer).Count(uid => SEntMan.HasComponent<VirtualItemComponent>(uid)), Is.EqualTo(1));
+        });
     }
 }

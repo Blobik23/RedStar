@@ -1,0 +1,11 @@
+- type: Tag
+  id: Beeswax
+
+- type: Tag
+  id: PetriDish
+
+- type: Tag
+  id: GeneticVial
+
+- type: Tag
+  id: Honeycomb

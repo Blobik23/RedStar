@@ -1,13 +1,13 @@
 - type: entity
-  abstract: true
   parent: StructureHealthContainerFlimsy
-  id: BaseBigBox
+  id: BigBox
   name: cardboard box #it's still just a box
   description: Huh? Just a box...
   components:
     - type: Transform
       noRot: true
     - type: Clickable
+    - type: InteractionOutline
     - type: Physics
       bodyType: KinematicController
     - type: Fixtures
@@ -55,16 +55,16 @@
               max: 2
     - type: Sprite
       noRot: true
-      sprite: Structures/Storage/closet.rsi
+      sprite: Structures/Storage/Closets/misc-cardboard-box.rsi
       layers:
-      - state: cardboard
+      - state: base
         map: ["enum.StorageVisualLayers.Base"]
-      - state: cardboard_open
+      - state: open
         map: ["enum.StorageVisualLayers.Door"]
     - type: Appearance
     - type: EntityStorageVisuals
-      stateBaseClosed: cardboard
-      stateDoorOpen: cardboard_open
+      stateBaseClosed: base
+      stateDoorOpen: open
     - type: Tag
       tags:
         - DoorBumpOpener
@@ -81,9 +81,9 @@
       frictionNoInput: 6
 
 - type: entity
+  parent: BigBox
   id: StealthBox
   suffix: stealth
-  parent: BaseBigBox
   description: Kept ya waiting, huh?
   components:
     - type: Damageable
@@ -96,12 +96,6 @@
     - type: StealthOnMove
       passiveVisibilityRate: -1 # very useful for going around the station concealed, if you start jitterstrafing you get seen
       movementVisibilityRate: 0.20
-
-- type: entity
-  id: BigBox
-  parent: BaseBigBox
-  components:
-  - type: InteractionOutline
 
 #For admin spawning only
 - type: entity
