@@ -53,8 +53,9 @@
     tags:
     - Trash
   - type: PhysicalComposition
-    materialComposition:
-      Glass: 25
+    materialComposition: # 40% of what it costs to print them.
+      Steel: 20
+      Glass: 80
   - type: SpaceGarbage
   - type: ToolRefinable
     refineResult:
@@ -103,7 +104,7 @@
     color: "#FFD1A3" # 4000K color temp
     lightEnergy: 1.0
     lightRadius: 6
-    lightSoftness: 1.1
+    lightSoftness: 1.5 # RS14
     shortName: comp-light-bulb-incandescent
   - type: Tag
     tags:
@@ -177,7 +178,7 @@
     color: "#FFD1A3" # 4000K color temp
     lightEnergy: 0.3 # old incandescents just arent as bright
     lightRadius: 6
-    lightSoftness: 1.1
+    lightSoftness: 1.5 # RS14
     shortName: comp-light-bulb-old
 
 - type: entity
@@ -219,10 +220,10 @@
   description: A light fixture.
   components:
   - type: LightBulb
-    color: "#FFE4CE" # 5000K color temp
+    color: "#FFD6B3" # 5000K color temp # RS14
     lightEnergy: 0.8
     lightRadius: 10
-    lightSoftness: 1
+    lightSoftness: 1.5 # RS14
     PowerUse: 25
     shortName: comp-light-bulb-fluorescent
 
@@ -273,7 +274,7 @@
   components:
   - type: LightBulb
     color: "#B4FCF0"
-    lightEnergy: 4.5
+    lightEnergy: 1.5 # RS14
     lightRadius: 12
     lightSoftness: 0.5
     BurningTemperature: 350
@@ -288,7 +289,7 @@
   components:
   - type: LightBulb
     color: "#FFAF38"
-    lightEnergy: 4
+    lightEnergy: 1.5 # RS14
     lightRadius: 10
     lightSoftness: 0.5
     BurningTemperature: 350

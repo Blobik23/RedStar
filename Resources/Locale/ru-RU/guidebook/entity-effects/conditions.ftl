@@ -92,3 +92,17 @@ entity-condition-guidebook-internals =
         [true] использует балон
         *[false] дышит атмосферой
     }
+
+entity-condition-guidebook-mouth-uncovered-condition =
+    рот существа открыт
+
+entity-condition-guidebook-bloodlevel =
+    { $max ->
+        [2147483648] у цели не менее { NATURALFIXED($min, 2) }% крови
+        *[other] { $min ->
+                [0] у цели не более { NATURALFIXED($max, 2) }% крови
+                *[other] у цели от { NATURALFIXED($min, 2) }% до { NATURALFIXED($max, 2) }% крови
+            }
+    }
+
+entity-condition-guidebook-is-sleeping-condition = цель спит

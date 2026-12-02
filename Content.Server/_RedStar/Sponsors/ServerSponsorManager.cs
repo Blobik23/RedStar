@@ -16,6 +16,12 @@ public sealed partial class ServerSponsorManager : ISponsorManager
 
     public async Task<SponsorData?> RefreshAsync(NetUserId userId)
     {
+        var record = await RefreshRecordAsync(userId);
+        return record == null ? null : ToShared(record);
+    }
+
+    public async Task<SponsorRecord?> RefreshRecordAsync(NetUserId userId)
+    {
         var record = await _db.GetSponsorAsync(userId);
         if (record == null)
         {
@@ -23,9 +29,8 @@ public sealed partial class ServerSponsorManager : ISponsorManager
             return null;
         }
 
-        var data = ToShared(record);
-        _sponsors[userId] = data;
-        return data;
+        _sponsors[userId] = ToShared(record);
+        return record;
     }
 
     public void RemoveCached(NetUserId userId)
@@ -50,12 +55,12 @@ public sealed partial class ServerSponsorManager : ISponsorManager
         return SponsorTierHelpers.HasPriorityJoin(_prototypes, data);
     }
 
-    public async Task<bool> SetTierAsync(NetUserId userId, string tier)
+    public async Task<bool> SetTierAsync(NetUserId userId, string tier, bool discordManaged = false)
     {
         if (!_prototypes.HasIndex<SponsorTierPrototype>(tier))
             return false;
 
-        await _db.SetSponsorTierAsync(userId, tier);
+        await _db.SetSponsorTierAsync(userId, tier, discordManaged);
 
         if (_sponsors.TryGetValue(userId, out var data))
             _sponsors[userId] = data with { Tier = tier };
@@ -67,17 +72,6 @@ public sealed partial class ServerSponsorManager : ISponsorManager
     {
         await _db.RemoveSponsorAsync(userId);
         _sponsors.Remove(userId);
-    }
-
-    public async Task<bool> SetOocColorAsync(NetUserId userId, Color? color)
-    {
-        var data = await EnsureLoaded(userId);
-        if (data == null || !SponsorTierHelpers.HasOocColor(_prototypes, data))
-            return false;
-
-        await _db.SetSponsorOocColorAsync(userId, color);
-        _sponsors[userId] = data with { OocColor = color };
-        return true;
     }
 
     public async Task<bool> SetGhostColorAsync(NetUserId userId, Color? color)
@@ -97,13 +91,8 @@ public sealed partial class ServerSponsorManager : ISponsorManager
 
     public bool TryGetOocColor(NetUserId userId, out Color color)
     {
-        if (_sponsors.TryGetValue(userId, out var data) &&
-            data.OocColor is { } value &&
-            SponsorTierHelpers.HasOocColor(_prototypes, data))
-        {
-            color = value;
-            return true;
-        }
+        if (_sponsors.TryGetValue(userId, out var data))
+            return SponsorTierHelpers.TryGetOocColor(_prototypes, data, out color);
 
         color = default;
         return false;

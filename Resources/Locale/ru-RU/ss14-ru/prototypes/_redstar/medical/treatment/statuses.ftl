@@ -1,0 +1,10 @@
+ent-SarinSlowdownStatusEffect = замедление от зарина
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-ProbitalSlowdownStatusEffect = замедление от пробитала
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-TirimolSlowdownStatusEffect = замедление от тиримола
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-AtropineSlowdownStatusEffect = замедление от атропина
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-EpinephrineStatusEffect = прилив адреналина
+    .desc = { ent-StatusEffectSpeed.desc }

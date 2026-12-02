@@ -1,7 +1,14 @@
+using System.Linq; // RS14
+using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Events;
+using Content.Shared.Chat;
+using Content.Shared.Cloning.Events;
+using Content.Shared.Eye.Blinding.Systems;
+using Content.Shared.Eye.Blinking;
 using Content.Shared.Gibbing;
 using Content.Shared.Humanoid;
 using Content.Shared.Medical;
+using Content.Shared.Mobs;
 using JetBrains.Annotations;
 
 namespace Content.Shared.Body;
@@ -18,6 +25,15 @@ public sealed partial class BodySystem
         SubscribeLocalEvent<BodyComponent, ApplyOrganMarkingsEvent>(RefRelayBodyEvent);
         SubscribeLocalEvent<BodyComponent, OrganCopyAppearanceEvent>(RefRelayBodyEvent);
         SubscribeLocalEvent<BodyComponent, HumanoidLayerVisibilityChangedEvent>(RefRelayBodyEvent);
+
+        SubscribeLocalEvent<BodyComponent, EmoteEvent>(RefRelayBodyEvent);
+        SubscribeLocalEvent<BodyComponent, SleepStateChangedEvent>(RefRelayBodyEvent);
+        SubscribeLocalEvent<BodyComponent, MobStateChangedEvent>(RefRelayBodyEvent);
+        SubscribeLocalEvent<BodyComponent, BlindnessChangedEvent>(RefRelayBodyEvent);
+        SubscribeLocalEvent<BodyComponent, CloningEvent>(RefRelayBodyEvent);
+
+        SubscribeLocalEvent<BodyComponent, ToggleEyesActionEvent>(RelayBodyEvent);
+        SubscribeLocalEvent<BodyComponent, CanSeeAttemptEvent>(RelayBodyEvent);
     }
 
     private void RefRelayBodyEvent<T>(EntityUid uid, BodyComponent component, ref T args) where T : struct
@@ -40,8 +56,12 @@ public sealed partial class BodySystem
     public void RelayEvent<T>(Entity<BodyComponent> ent, ref T args) where T : struct
     {
         var ev = new BodyRelayedEvent<T>(ent, args);
-        foreach (var organ in ent.Comp.Organs?.ContainedEntities ?? [])
+        foreach (var organ in ent.Comp.Organs?.ContainedEntities.ToArray() ?? []) // RS14
         {
+            // RS14-start: a relayed injury can remove or destroy an organ.
+            if (TerminatingOrDeleted(organ))
+                continue;
+            // RS14-end
             RaiseLocalEvent(organ, ref ev);
         }
         args = ev.Args;
@@ -57,8 +77,12 @@ public sealed partial class BodySystem
     public void RelayEvent<T>(Entity<BodyComponent> ent, T args) where T : class
     {
         var ev = new BodyRelayedEvent<T>(ent, args);
-        foreach (var organ in ent.Comp.Organs?.ContainedEntities ?? [])
+        foreach (var organ in ent.Comp.Organs?.ContainedEntities.ToArray() ?? []) // RS14
         {
+            // RS14-start
+            if (TerminatingOrDeleted(organ))
+                continue;
+            // RS14-end
             RaiseLocalEvent(organ, ref ev);
         }
     }

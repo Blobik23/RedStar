@@ -1,9 +1,13 @@
 - type: entity
   name: laser raptor
   id: MobLaserRaptor
-  parent: [SimpleMobBase, BaseSlicingRefinable, BaseMobDestructible]
+  parent: [SimpleMobBase, BaseSlicingRefinableButchering, BaseMobDestructible]
   description: From the Viking age.
   components:
+    # RS14-start
+    - type: Genome
+      genomeId: LaserRaptor
+    # RS14-end
     - type: NpcFactionMember
       factions:
         - SimpleHostile
@@ -82,6 +86,10 @@
   name: tomato killer
   description: Looks like it's not you eating tomatoes today, it's the tomatoes eating you.
   components:
+  # RS14-start
+  - type: Genome
+    genomeId: KillerTomato
+  # RS14-end
   - type: GhostRole
     prob: 0.05
     makeSentient: true
@@ -99,7 +107,7 @@
       Flammable: [ Touch ]
       Extinguish: [ Touch ]
     reactions:
-    - reagents: [ Water ]
+    - reagents: [ Water, Holywater ]
       methods: [ Touch ]
       effects:
       - !type:EvenHealthChange
@@ -139,10 +147,6 @@
   - type: HTN
     rootTask:
       task: KillerTomatoCompound
-  - type: NPCImprintingOnSpawnBehaviour
-    whitelist:
-      components:
-      - HumanoidProfile
   - type: Sprite
     sprite: Mobs/Demons/tomatokiller.rsi
     noRot: true

@@ -63,7 +63,6 @@ ui-options-show-ooc-patron-color = Цветной ник в OOC для патр�
 ui-options-show-looc-on-head = Показывать LOOC-чат над головами персонажей
 ui-options-fancy-speech = Показывать имена в облачках с текстом
 ui-options-fancy-name-background = Добавить фон облачкам с текстом
-ui-options-chat-follow-button = Будучи призраком, показывать кнопку наблюдения рядом с сообщениями чата
 ui-options-vsync = Вертикальная синхронизация
 ui-options-max-fps = Максимум FPS:
 ui-options-max-fps-display-rate = Частота экрана
@@ -90,6 +89,7 @@ ui-options-hud-theme-clockwork = Механизм
 ui-options-hud-theme-retro = Ретро
 ui-options-hud-theme-minimalist = Минимализм
 ui-options-hud-theme-ashen = Пепел
+ui-options-hud-theme-trasen = Trasen-Knox
 ui-options-hud-layout-default = Стандартный
 ui-options-hud-layout-separated = Разделённый
 ui-options-vp-stretch = Растянуть изображение для соответствия окну игры
@@ -110,6 +110,14 @@ ui-options-vp-vertical-fit-tooltip = Когда функция включена,
 ui-options-vp-low-res = Изображение низкого разрешения
 ui-options-parallax-low-quality = Низкокачественный параллакс (фон)
 ui-options-ambient-occlusion = Отображать окружающее затенение
+## RS14-start
+ui-options-light-bloom = Свечение ламп
+ui-options-light-bloom-strength = Интенсивность свечения:
+ui-options-dark-ambient = Глубокие тени
+ui-options-dark-ambient-strength = Интенсивность затемнения:
+ui-options-dark-ambient-shadow-depth = Глубина теней:
+ui-options-dark-ambient-warmth = Теплота теней:
+## RS14-end
 ui-options-fps-counter = Показать счётчик FPS
 ui-options-vp-width = Ширина окна игры:
 ui-options-hud-layout = Тип HUD:
@@ -171,7 +179,7 @@ ui-options-function-alt-activate-item-in-world = Альтернативно ис
 ui-options-function-drop = Положить предмет
 ui-options-function-examine-entity = Осмотреть
 ui-options-function-swap-hands = Поменять руки
-ui-options-function-swap-hands-reverse = Swap hands (other direction)
+ui-options-function-swap-hands-reverse = Сменить руки (в обратном направлении)
 ui-options-function-move-stored-item = Переместить хранящийся объект
 ui-options-function-rotate-stored-item = Повернуть хранящийся объект
 ui-options-function-save-item-location = Сохранить расположение объекта
@@ -325,11 +333,11 @@ ui-options-function-text-cut = Вырезать
 ui-options-function-text-paste = Вставить
 ui-options-function-text-history-prev = Предыдущее с истории
 ui-options-function-text-history-next = Следующее с истории
-ui-options-function-text-release-focus = Release focus
+ui-options-function-text-release-focus = Снять фокус
 ui-options-function-text-scroll-to-bottom = Пролистать вниз
-ui-options-function-text-tab-complete = Tab completion
-ui-options-function-text-complete-next = Complete next
-ui-options-function-text-complete-prev = Complete previous
+ui-options-function-text-tab-complete = Автодополнение клавишей Tab
+ui-options-function-text-complete-next = Следующий вариант автодополнения
+ui-options-function-text-complete-prev = Предыдущий вариант автодополнения
 
 ## Network menu
 
@@ -404,6 +412,9 @@ ui-options-chat-window-opacity = Непрозрачность окна чата
 ui-options-speech-bubble-text-opacity = Непрозрачность текста речевого пузыря
 ui-options-speech-bubble-speaker-opacity = Непрозрачность диктора речевого пузыря
 ui-options-speech-bubble-background-opacity = Непрозрачность фона речевого пузыря
+ui-options-chat-preview = Показывать облачка предварительного просмотра при наборе сообщения
+ui-options-preview-bubble-background-opacity = Непрозрачность фона облачка предварительного просмотра
+ui-options-vacuum-overlay-intensity = Интенсивность эффекта вакуума
 
 ui-options-censor-nudity = Цензура обнажённых персонажей
 

@@ -1,5 +1,12 @@
 - type: entity
   abstract: true
+  parent: BaseSpeciesMobNoCrawl
+  id: BaseSpeciesMob
+  components:
+  - type: Crawler
+
+- type: entity
+  abstract: true
   parent:
   - BaseMob
   - MobCombat
@@ -8,9 +15,13 @@
   - StripableInventoryBase
   - BaseSpeciesAppearance
   - TTS_speaker # Corvax-TTS
-  id: BaseSpeciesMob
+  id: BaseSpeciesMobNoCrawl
   save: false
   components:
+  # RS14-start
+  - type: Carriable
+  - type: CanEscapeInventory
+  # RS14-end
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     targetLayers:
@@ -66,7 +77,7 @@
       Extinguish: [ Touch ]
       Acidic: [Touch, Ingestion]
     reactions:
-    - reagents: [Water, SpaceCleaner]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [Touch]
       effects:
       - !type:WashCreamPie
@@ -101,7 +112,6 @@
   - type: SleepEmitSound
   - type: SSDIndicator
   - type: StandingState
-  - type: Crawler
   - type: Dna
   - type: MindContainer
   - type: MindExaminable
@@ -129,6 +139,7 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
+  - type: OfferItem # RS14
   - type: Puller
   - type: Speech
     speechSounds: Alto
@@ -138,6 +149,7 @@
   - type: Emoting
   - type: BodyEmotes
     soundsId: GeneralBodyEmotes
+  - type: EmoteAnimation # RS14
   - type: Grammar
     attributes:
       proper: true
@@ -160,10 +172,10 @@
   - MobRespirator
   - MobAtmosStandard
   - MobFlammable
-  - BaseSpeciesMob
+  - BaseSpeciesMobNoCrawl
   - BaseMobDestructible
   - BaseHungerThirstSlowdown
-  id: BaseSpeciesMobOrganic
+  id: BaseSpeciesMobOrganicNoCrawl
   save: false
   components:
   - type: Satiation
@@ -227,3 +239,12 @@
   - type: FireVisuals
     alternateState: Standing
   - type: StunVisuals
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseSpeciesMobOrganicNoCrawl
+  id: BaseSpeciesMobOrganic
+  save: false
+  components:
+  - type: Crawler

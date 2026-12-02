@@ -107,6 +107,7 @@ namespace Content.Client.Lobby.UI
             _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText);
 
             Markings.SetModel(_markingsModel);
+            InitializeDossierEditor(); // RS14
 
             ImportButton.OnPressed += args =>
             {
@@ -152,6 +153,8 @@ namespace Content.Client.Lobby.UI
             #region Appearance
 
             TabContainer.SetTabTitle(0, Loc.GetString("humanoid-profile-editor-appearance-tab"));
+
+            InitializeHeightControls(); // RS14
 
             #region Sex
 
@@ -201,6 +204,7 @@ namespace Content.Client.Lobby.UI
             #endregion Gender
 
             RefreshSpecies();
+            UpdateHeightControls(); // RS14
 
             SpeciesButton.OnItemSelected += args =>
             {
@@ -300,6 +304,7 @@ namespace Content.Client.Lobby.UI
             RefreshFlavorText();
 
             RefreshVoiceTab(); // Corvax-TTS
+            RefreshErpStatus(); // RS14
 
             #region Dummy
 
@@ -375,18 +380,21 @@ namespace Content.Client.Lobby.UI
         public void SetProfile(HumanoidCharacterProfile? profile, int? slot)
         {
             Profile = profile?.Clone();
+            UpdateDossierEditor(); // RS14
             CharacterSlot = slot;
             IsDirty = false;
             JobOverride = null;
 
             UpdateNameEdit();
             UpdateFlavorTextEdit();
+            UpdateErpStatusEditor(); // RS14
             UpdateSexControls();
             UpdateVoiceControls();
             UpdateGenderControls();
             UpdateSkinColor();
             UpdateSpawnPriorityControls();
             UpdateAgeEdit();
+            UpdateHeightControls(); // RS14
             UpdateEyePickers();
             UpdateSaveButton();
             UpdateMarkings();
@@ -398,6 +406,7 @@ namespace Content.Client.Lobby.UI
             RefreshSpecies();
             RefreshTraits();
             RefreshFlavorText();
+            RefreshErpStatus(); // RS14
             ReloadPreview();
 
             if (Profile != null)

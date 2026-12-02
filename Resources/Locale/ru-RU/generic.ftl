@@ -6,6 +6,7 @@ generic-article-an = это
 
 generic-and = и
 generic-or = или
+generic-and-or = и/или
 
 generic-unknown = неизвестно
 generic-unknown-title = Неизвестно
@@ -19,3 +20,8 @@ generic-seconds = секунд
 generic-playtime-title = Игровое время
 
 generic-confirm = Подтвердить
+generic-disabled = Отключено
+
+generic-no-access = Недостаточно доступа.
+
+character-limit-label = { $count }/{ $max }

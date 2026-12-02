@@ -1,5 +1,10 @@
 version: 1 # Not used right now, whatever.
 binds:
+# RS14-start
+- function: TargetingMod
+  type: State
+  key: Alt
+# RS14-end
 - function: UIClick
   type: State
   key: MouseLeft
@@ -289,10 +294,6 @@ binds:
   type: State
   key: c
   mod1: Alt
-- function: MouseMiddle
-  type: State
-  key: MouseMiddle
-  canFocus: true
 - function: RotateObjectClockwise
   type: State
   key: R
@@ -520,6 +521,11 @@ binds:
   type: State
   key: MouseMiddle
   mod1: Shift
+# RS14-start
+- function: OfferItem
+  type: State
+  key: F
+# RS14-end
 - function: ArcadeUp
   type: State
   key: Up

@@ -1,0 +1,12 @@
+ent-GeneticSequencerCircuitboard = плата генетического секвенатора
+    .desc = { ent-BaseMachineCircuitboard.desc }
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-SampleStabilizerCircuitboard = плата стабилизатора образцов
+    .desc = { ent-BaseMachineCircuitboard.desc }
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-MutagenicInjectorCircuitboard = плата мутагенного инжектора
+    .desc = { ent-BaseMachineCircuitboard.desc }
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-GrowingVatCircuitboard = плата чана культивирования
+    .desc = { ent-BaseMachineCircuitboard.desc }
+    .suffix = { ent-BaseMachineCircuitboard.suffix }

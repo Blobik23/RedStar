@@ -1,16 +1,25 @@
-﻿- type: material
+- type: material
   id: RawBlueSpaceCrystal
-  stackEntity: RawBlueSpaceCrystalOre1
   name: materials-raw-bluespace-crystal
+  stackEntity: RawBlueSpaceCrystalOre1
   unit: materials-unit-piece
   icon: { sprite: _RedStar/Objects/Materials/ore.rsi, state: bluespace_crystal }
   color: "#00ccff"
   price: 5
 
 - type: material
+  id: RawTitanium
+  name: materials-raw-titanium
+  stackEntity: RawTitaniumOre1
+  unit: materials-unit-piece
+  icon: { sprite: _RedStar/Objects/Materials/ore.rsi, state: titanium }
+  color: "#6d7e8e"
+  price: 5
+
+- type: material
   id: RawRedSpaceCrystal
-  stackEntity: RawRedSpaceCrystalOre1
   name: materials-raw-redspace-crystal
+  stackEntity: RawRedSpaceCrystalOre1
   unit: materials-unit-piece
   icon: { sprite: _RedStar/Objects/Materials/ore.rsi, state: redspace_crystal }
   color: "#ff0000"

@@ -1,0 +1,57 @@
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: GeneticSequencerCircuitboard
+  result: GeneticSequencerCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: SampleStabilizerCircuitboard
+  result: SampleStabilizerCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: MutagenicInjectorCircuitboard
+  result: MutagenicInjectorCircuitboard
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: GrowingVatCircuitboard
+  result: GrowingVatCircuitboard
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: BiopsyTool
+  categories: [ Tools, Research ]
+  result: BiopsyTool
+
+- type: latheRecipe
+  parent: HandheldHealthAnalyzer
+  id: HandheldGeneticAnalyzer
+  categories: [ Tools ]
+  result: HandheldGeneticAnalyzer
+
+- type: latheRecipe
+  id: PetriDish
+  categories: [ Tools, Research ]
+  result: PetriDish
+  completetime: 2
+  materials:
+    Glass: 200
+
+- type: latheRecipe
+  id: GeneticVial
+  categories: [ Tools, Research ]
+  result: GeneticVial
+  completetime: 2
+  materials:
+    Glass: 200
+
+- type: latheRecipe
+  parent: [BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory]
+  id: GeneticChamberCircuitboard
+  result: GeneticChamberCircuitboard
+
+- type: latheRecipe
+  parent: [BaseCircuitboardRecipe, BaseMedicalMachineRecipeCategory]
+  id: GeneticsConsoleCircuitboard
+  result: GeneticsConsoleCircuitboard

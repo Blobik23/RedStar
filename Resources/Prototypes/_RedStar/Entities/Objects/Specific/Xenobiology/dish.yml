@@ -1,0 +1,118 @@
+- type: entity
+  parent: BaseItem
+  id: PetriDish
+  name: petri dish
+  description: This makes you feel well-cultured.
+  components:
+  - type: Tag
+    tags:
+    - PetriDish
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.SampleContainerVisuals.DishVisibility:
+        enum.SampleContainerVisuals.DishLayer:
+          True:
+            visible: true
+          False:
+            visible: false
+  - type: Sprite
+    sprite: _RedStar/Objects/Specific/Xenobiology/petri_dish.rsi
+    layers:
+    - state: icon-back
+    - map: [ "enum.SampleContainerVisuals.DishLayer" ]
+      state: samples
+      visible: false
+    - state: icon
+  - type: Item
+    sprite: _RedStar/Objects/Specific/Xenobiology/petri_dish.rsi
+  - type: SampleContainer
+    maxSamples: 5
+    labelBySamples: true
+    toolsTransferWhitelist:
+      components:
+      - SampleCollector
+  - type: SampleContainerVisuals
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishMurine
+  categories: [ DoNotMap ]
+  suffix: Murine
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: Mouse
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishGalliform
+  categories: [ DoNotMap ]
+  suffix: Galliform
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: Fowl
+      stability: 0.97
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishBovine
+  categories: [ DoNotMap ]
+  suffix: Bovine
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: Bovine
+      stability: 0.95
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishCanid
+  categories: [ DoNotMap ]
+  suffix: Canid
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: Canid
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishSpaceCobra
+  categories: [ DoNotMap ]
+  suffix: Space Cobra
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: SpaceCobra
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishPsittacine
+  categories: [ DoNotMap ]
+  suffix: Psittacine
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: Parrot
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishBasilisk
+  categories: [ DoNotMap ]
+  suffix: Basilisk
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: Basilisk
+      stability: 0.8
+
+- type: entity
+  parent: PetriDish
+  id: PetriDishCaprine
+  categories: [ DoNotMap ]
+  suffix: Caprine
+  components:
+  - type: SampleContainer
+    initialSamples:
+    - genome: Caprine

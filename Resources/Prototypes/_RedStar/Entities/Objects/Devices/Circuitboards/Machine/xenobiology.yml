@@ -1,0 +1,39 @@
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: GeneticSequencerCircuitboard
+  name: genetic sequencer machine board
+  components:
+  - type: MachineBoard
+    prototype: GeneticSequencer
+    stackRequirements:
+      Manipulator: 2
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: SampleStabilizerCircuitboard
+  name: sample stabilizer machine board
+  components:
+  - type: MachineBoard
+    prototype: SampleStabilizer
+    stackRequirements:
+      Manipulator: 2
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: MutagenicInjectorCircuitboard
+  name: mutagenic injector machine board
+  components:
+  - type: MachineBoard
+    prototype: MutagenicInjector
+    stackRequirements:
+      Manipulator: 2
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: GrowingVatCircuitboard
+  name: growing vat machine board
+  components:
+  - type: MachineBoard
+    prototype: GrowingVat
+    stackRequirements:
+      Manipulator: 2

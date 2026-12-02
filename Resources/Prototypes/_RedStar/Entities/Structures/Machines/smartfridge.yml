@@ -1,0 +1,19 @@
+- type: entity
+  parent: SmartFridge
+  id: SmartFridgeGenetics
+  suffix: Genetics
+  components:
+  - type: SmartFridge
+    whitelist:
+      tags:
+      - GeneticVial
+
+- type: entity
+  parent: SmartFridge
+  id: SmartFridgeXenobiology
+  suffix: Xenobiology
+  components:
+  - type: SmartFridge
+    whitelist:
+      tags:
+      - PetriDish

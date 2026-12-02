@@ -1,7 +1,11 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
+<<<<<<< HEAD
   "copyright": "Creadet by king_blobik(Discord)",
+=======
+  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/c838ba21dae97db345e0113f99596decd1d66039. In hand sprite scaled down by potato1234_x, monkey made by brainfood1183 (github) for ss14, Resprited by Mureixlol",
+>>>>>>> 0ac1f64b65857998c20cb63127607b175a63896c
   "size": {
     "x": 32,
     "y": 32

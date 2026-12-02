@@ -124,12 +124,13 @@
     groups:
       Flammable: [ Touch ]
       Extinguish: [ Touch ]
+      Acidic: [ Touch ]
     reactions:
-    - reagents: [ Water, SpaceCleaner ]
+    - reagents: [ Water, Holywater, SpaceCleaner ]
       methods: [ Touch ]
       effects:
       - !type:WashCreamPie
-    - reagents: [ Milk, MilkGoat, MilkSoy, MilkSpoiled ]
+    - reagents: [ Milk, MilkGoat, MilkSoy, MilkSpoiled, MilkChocolate, MilkStrawberry, MilkBanana ] # RS14
       # add new types of milk to reagents as they appear, oat milk isn't on the list
       # because turns out oat milk has 1/30th the amount of calcium in it compared to the rest
       # even if it's a meme - I did research

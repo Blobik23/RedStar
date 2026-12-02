@@ -1,0 +1,39 @@
+- type: entity
+  parent: PoweredStrobeLightEmpty
+  id: PoweredStrobeLight
+  suffix: Filled, Enabled
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulb
+    bulb: Bulb
+    on: true
+
+- type: entity
+  parent: PoweredStrobeLightPolice
+  id: PoweredStrobeLightPoliceEnabled
+  suffix: Filled, Enabled, Police
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulb
+    bulb: Bulb
+    on: true
+
+- type: entity
+  parent: PoweredStrobeLightSiren
+  id: PoweredStrobeLightSirenEnabled
+  suffix: Filled, Enabled, Siren
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulb
+    bulb: Bulb
+    on: true
+
+- type: entity
+  parent: PoweredStrobeLightEpsilon
+  id: PoweredStrobeLightEpsilonEnabled
+  suffix: Filled, Enabled, Epsilon
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulb
+    bulb: Bulb
+    on: true

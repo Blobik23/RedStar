@@ -1,10 +1,14 @@
 - type: entity
-  parent: [ SimpleMobBase, MobCombat, BaseSlicingRefinable, BaseMobDestructible ]
+  parent: [ SimpleMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ]
   id: BaseMobFlesh
   name: aberrant flesh
   description: A shambling mass of flesh, animated through anomalous energy.
   abstract: true
   components:
+  # RS14-start
+  - type: Genome
+    genomeId: AberrantFlesh
+  # RS14-end
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
@@ -204,13 +208,17 @@
         Blunt: 10
 
 - type: entity
-  parent: [ SimpleSpaceMobBase, MobCombat, BaseSlicingRefinable, BaseMobDestructible ]
+  parent: [ SimpleSpaceMobBase, MobCombat, BaseSlicingRefinableButchering, BaseMobDestructible ]
   id: BaseMobFleshSalvage #This one is immune to space!
   name: aberrant flesh
   suffix: "Salvage Ruleset"
   description: A shambling mass of flesh, animated through anomalous energy.
   abstract: true
   components:
+  # RS14-start
+  - type: Genome
+    genomeId: AberrantFlesh
+  # RS14-end
   - type: HTN
     rootTask:
       task: SimpleHostileCompound

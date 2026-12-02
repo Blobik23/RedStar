@@ -18,6 +18,7 @@
         collection: GlassSmash
   - type: Transform
     anchored: true
+  - type: Pullable
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite
@@ -30,10 +31,11 @@
       state: glow
       shader: unshaded
   - type: PointLight
-    color: "#FFE4CE" # 5000K color temp
+    color: "#FFD6B3" # 5000K color temp # RS14
     energy: 0.8
     radius: 10
-    softness: 1
+    softness: 1.5 # RS14
+  - type: BloomLight # RS14
 #    offset: "0, 0.25"
   - type: RCDDeconstructable
     cost: 4
@@ -125,7 +127,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: SmartLight
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: DeviceLinkSink
     ports:
@@ -206,7 +208,7 @@
     hasLampOnSpawn: ExteriorLightTube
   - type: PointLight
     radius: 12
-    energy: 4.5
+    energy: 1.5 # RS14
     softness: 0.5
     color: "#B4FCF0"
   - type: DamageOnInteract
@@ -222,7 +224,7 @@
   components:
   - type: PointLight
     radius: 12
-    energy: 4.5
+    energy: 1.5 # RS14
     softness: 0.5
     color: "#B4FCF0"
 
@@ -236,7 +238,7 @@
     hasLampOnSpawn: SodiumLightTube
   - type: PointLight
     radius: 10
-    energy: 4
+    energy: 1.5 # RS14
     softness: 0.5
     color: "#FFAF38"
 
@@ -247,7 +249,7 @@
   components:
   - type: PointLight
     radius: 10
-    energy: 4
+    energy: 1.5 # RS14
     softness: 0.5
     color: "#FFAF38"
 
@@ -259,6 +261,12 @@
   suffix: Always Powered
   description: "An always powered light."
   components:
+    # RS14-start
+    - type: BloomLight
+      mask: { sprite: "_RedStar/Effects/LightMasks/64.rsi", state: light_point }
+      maskOffset: 0, 0.45
+      maskOpacity: 0.125
+    # RS14-end
     - type: AmbientSound
       volume: -15
       range: 2
@@ -271,7 +279,7 @@
       color: "#FFD1A3"
       energy: 1.0
       radius: 6
-      softness: 1.1
+      softness: 1.5 # RS14
       enabled: true
     - type: Fixtures
       fixtures:
@@ -323,7 +331,7 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: SmartLight
-  - type: WirelessNetworkConnection
+  - type: WirelessNetwork
     range: 200
   - type: Appearance
   - type: PoweredLightVisuals

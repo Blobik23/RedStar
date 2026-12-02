@@ -1,0 +1,10 @@
+- type: microwaveMealRecipe
+  id: RecipePelmeni
+  result: FoodPelmeniBowl
+  time: 10
+  reagents:
+    Water: 20
+  solids:
+    FoodBowlBig: 1
+    FoodMeatMeatball: 1
+    FoodDoughSlice: 3

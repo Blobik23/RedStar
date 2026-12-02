@@ -5,14 +5,30 @@
   text: "/ServerInfo/Guidebook/SpaceStation14.xml"
   children:
   - Jobs
-  - Survival
   - Antagonists
+  - SpaceLaw
+  - Survival
   - Glossary
 
 - type: guideEntry
   id: Glossary
   name: guide-entry-glossary
   text: "/ServerInfo/Guidebook/Glossary.xml"
+
+- type: guideEntry
+  id: SpaceLaw
+  name: guide-entry-rules-space-law
+  text: "/ServerInfo/_RedStar/Guidebook/ServerRules/SpaceLaw/SpaceLaw.xml" # RS14
+  children:
+  - SpaceLawCrimeList
+  - RedStarSpaceLawSentencing # RS14
+  - RedStarSpaceLawInvestigation # RS14
+  - RedStarSpaceLawCustody # RS14
+
+- type: guideEntry
+  id: SpaceLawCrimeList
+  name: guide-entry-rules-sl-crime-list
+  text: "/ServerInfo/_RedStar/Guidebook/ServerRules/SpaceLaw/SLCrimeList.xml" # RS14
 
 - type: guideEntry
   id: Survival

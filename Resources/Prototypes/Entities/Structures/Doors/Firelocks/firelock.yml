@@ -67,16 +67,6 @@
       shader: unshaded
       sprite: Structures/Doors/Airlocks/Effects/airlock-effects-firelock.rsi
       map: ["enum.FirelockVisualLayersTemperature.Base"]
-  - type: GenericVisualizer
-    visuals:
-      enum.FirelockVisuals.PressureWarning:
-        enum.FirelockVisualLayersPressure.Base:
-          True: { visible: true }
-          False: { visible: false }
-      enum.FirelockVisuals.TemperatureWarning:
-        enum.FirelockVisualLayersTemperature.Base:
-          True: { visible: true }
-          False: { visible: false }
   - type: AnimationPlayer
   - type: Fixtures
     fixtures:
@@ -91,10 +81,12 @@
         - AirlockLayer
   - type: Door
     openDrawDepth: WallTops
-    closeTimeOne: 0.1
-    closeTimeTwo: 0.6
-    openTimeOne: 0.1
-    openTimeTwo: 0.6
+    # RS14-start
+    closeTimeOne: 0.15
+    closeTimeTwo: 0.75
+    openTimeOne: 0.15
+    openTimeTwo: 0.75
+    # RS14-end
     state: Open
     bumpOpen: false
     clickOpen: true
@@ -107,8 +99,10 @@
       path: /Audio/Machines/airlock_close.ogg
     denySound:
       path: /Audio/Machines/airlock_deny.ogg
-    openingAnimationTime: 0.6
-    closingAnimationTime: 0.6
+    # RS14-start
+    openingAnimationTime: 0.9
+    closingAnimationTime: 0.9
+    # RS14-end
   - type: Weldable
     fuel: 5
     time: 3
@@ -206,6 +200,7 @@
   id: FirelockEdge
   parent: Firelock
   name: firelock
+  suffix: Edge
   components:
     - type: Sprite
       sprite: Structures/Doors/Misc/edge_door_hazard.rsi
@@ -213,31 +208,17 @@
       layers:
       - state: closed
         map: [ "enum.DoorVisualLayers.Base" ]
-      - state: closed_unlit
-        shader: unshaded
-        sprite: Structures/Doors/Misc/edge_door_hazard.rsi
-        map: [ "enum.DoorVisualLayers.BaseUnlit" ]
-        visible: false
       - state: welded
-        sprite: Structures/Doors/Misc/edge_door_hazard.rsi
         map: [ "enum.WeldableLayers.BaseWelded" ]
-      - state: bolted_unlit
-        shader: unshaded
-        sprite: Structures/Doors/Misc/edge_door_hazard.rsi
-        map: [ "enum.DoorVisualLayers.BaseBolted" ]
-        visible: false
       - state: panel_open
-        sprite: Structures/Doors/Airlocks/Effects/airlock-effects.rsi
         map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       - state: pressure_unlit
         visible: false
         shader: unshaded
-        sprite: Structures/Doors/Misc/edge_door_hazard.rsi
         map: [ "enum.FirelockVisualLayersPressure.Base" ]
       - state: temperature_unlit
         visible: false
         shader: unshaded
-        sprite: Structures/Doors/Misc/edge_door_hazard.rsi
         map: [ "enum.FirelockVisualLayersTemperature.Base" ]
     - type: Airtight
       airBlocked: false
@@ -259,6 +240,11 @@
       enabled: false
     - type: Door
       occludes: false
+    - type: Firelock # Remove absent unlit states
+      openingLightSpriteState: null
+      closingLightSpriteState: null
+      warningLightSpriteState: null
+      denySpriteState: null
     - type: Physics
       canCollide: false
     - type: Construction

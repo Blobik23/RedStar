@@ -1,11 +1,15 @@
 - type: entity
-  parent: [ SimpleSpaceMobBase, FlyingMobBase, BaseSlicingRefinable, MobNightVision, BaseMobIrradiated ]
+  parent: [ SimpleSpaceMobBase, FlyingMobBase, BaseSlicingRefinableButchering, MobNightVision, BaseMobIrradiated ]
   id: BaseMobDragon
   suffix: ""
   name: space dragon
   description: A flying leviathan, loosely related to space carps.
   abstract: true
   components:
+  # RS14-start
+  - type: Genome
+    genomeId: Dragon
+  # RS14-end
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -155,6 +159,7 @@
       - MobState
       - Door
       - Wall
+  - type: AntiRottingContainer
   - type: Tag
     tags:
     - CannotSuicide
@@ -178,6 +183,10 @@
     speedModifier: 2.5 # fast because dragon strong
     useSound:
       path: /Audio/Items/crowbar.ogg
+  - type: InnateWaypointer
+    waypointerProtoIds:
+    - NTStationWaypointer
+    - DragonRiftWaypointer
 
 - type: entity
   parent: BaseMobDragon
@@ -288,6 +297,7 @@
     event: !type:ProjectileSpellEvent
       prototype: ProjectileDragonsBreath
       projectileSpeed: 5
+      rearVelocityCompensation: 1.0 # slow projectile, speed it up if shooting backwards
 
 - type: entity
   parent: Smoke

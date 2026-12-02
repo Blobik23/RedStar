@@ -1,7 +1,11 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
+<<<<<<< HEAD
   "copyright": "Creadet by king_blobik(Discord)",
+=======
+  "copyright": "made by @mureixlol, for monkey @hem0mancer",
+>>>>>>> 0ac1f64b65857998c20cb63127607b175a63896c
   "size": {
     "x": 32,
     "y": 32

@@ -23,8 +23,10 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
+        var previousHeight = ent.Comp.Height; // RS14
         ent.Comp.Gender = profile.Gender;
         ent.Comp.Age = profile.Age;
+        ent.Comp.Height = GetVisualHeight(profile); // RS14
         ent.Comp.Species = profile.Species;
         ent.Comp.Voice = profile.Voice;
         ent.Comp.Sex = profile.Sex;
@@ -38,10 +40,21 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
         {
             _grammar.SetGender((ent, grammar), profile.Gender);
         }
+
+        // RS14-start
+        if (MathF.Abs(previousHeight - ent.Comp.Height) > 0.0001f)
+        {
+            var heightChanged = new CharacterHeightChangedEvent();
+            RaiseLocalEvent(ent.Owner, ref heightChanged);
+        }
+        // RS14-end
     }
 
     private void OnExamined(Entity<HumanoidProfileComponent> ent, ref ExaminedEvent args)
     {
+        if (!ent.Comp.Examinable)
+            return;
+
         var identity = Identity.Entity(ent, EntityManager);
         var species = GetSpeciesRepresentation(ent.Comp.Species).ToLower();
         var age = GetAgeRepresentation(ent.Comp.Species, ent.Comp.Age);

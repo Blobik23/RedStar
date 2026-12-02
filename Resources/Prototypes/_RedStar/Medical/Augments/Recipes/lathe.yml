@@ -1,0 +1,18 @@
+- type: latheRecipe
+  abstract: true
+  parent: BaseBorgModuleRecipe
+  id: BaseAugmentRecipe
+  categories:
+  - Robotics
+
+# Power
+
+- type: latheRecipe
+  parent: BaseAugmentRecipe
+  id: AugmentPowerCellSlotCasing
+  result: AugmentPowerCellSlotCasing
+
+- type: latheRecipe
+  parent: BaseAugmentRecipe
+  id: AugmentRechargerCasing
+  result: AugmentRechargerCasing

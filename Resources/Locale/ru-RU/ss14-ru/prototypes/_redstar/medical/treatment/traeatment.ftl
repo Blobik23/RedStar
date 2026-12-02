@@ -1,0 +1,36 @@
+medical-item-cant-use-rebell = Вы не можете помочь {$target}. Пациент слишком сильно истекает кровью...
+rebell-medical-item-stop-bleeding-fully = Вы полностью остановили кровотечение.
+rebell-medical-item-stop-bleeding-partially = Вы частично остановили кровотечение.
+
+cpr-already-performing = {CAPITALIZE($entity)} уже проводят сердечно-лёгочную реанимацию!
+cpr-failed-lungs-damaged = Лёгкие {$target} слишком сильно повреждены для проведения реанимации...
+cpr-must-remove = Необходимо снять с пациента {THE($clothing)}.
+cpr-start-second-person = Вы начинаете проводить сердечно-лёгочную реанимацию {$target}.
+cpr-start-second-person-patient = {CAPITALIZE(THE($user))} начинает проводить вам сердечно-лёгочную реанимацию.
+cpr-target-cantbreathe = {CAPITALIZE($entity)} или вы не способны дышать.
+cpr-target-rotting = {CAPITALIZE($entity)} уже не спасти...
+cpr-verb = Провести сердечно-лёгочную реанимацию
+
+condition-body-bleeding = • {$entity} истекает кровью.
+condition-body-low-blood = • Уровень крови у {$entity} [color=red]критически низкий[/color].
+condition-body-part-bleeding = • {$part} существа {$entity} кровоточит.
+condition-body-trauma-BoneDamage-Broken = • Кость «{$woundable}» сломана!
+condition-body-trauma-BoneDamage-Cracked = • Кость «{$woundable}» почти сломана...
+condition-body-trauma-BoneDamage-Damaged = • Обнаружено повреждение кости «{$woundable}».
+condition-body-trauma-BoneDamage-Normal = • Кость «{$woundable}» имеет незначительные повреждения.
+condition-body-trauma-Dismemberment = • «{$source}» отсечена!
+condition-body-trauma-OrganDamage = • Органы «{$woundable}» повреждены.
+condition-body-trauma-VeinsDamage = • Сосуды «{$woundable}» повреждены.
+condition-body-unrevivable = • Организм {$entity} обладает слишком слабой конституцией и не выдержит разряда дефибриллятора.
+condition-none = • Нарушений не обнаружено.
+condition-organ-damage-Damaged = • Орган «{$organ}» повреждён.
+condition-organ-damage-Destroyed = • Орган «{$organ}» разрушен...
+condition-organ-damage-Normal = • Орган «{$organ}» практически здоров.
+condition-organ-rotting = • Орган «{$organ}» разлагается!
+missing-body-part = Часть тела отсутствует.
+health-analyzer-trauma-body = Тело
+health-analyzer-trauma-organs = Органы
+health-analyzer-trauma-chemicals = Химические вещества
+health-analyzer-trauma-conditions = Состояние
+health-analyzer-window-return-button-text = < Назад
+health-analyzer-window-entity-damage-vital-text = Урон жизненно важным органам:

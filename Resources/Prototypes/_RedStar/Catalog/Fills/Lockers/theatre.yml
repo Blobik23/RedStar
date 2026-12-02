@@ -1,0 +1,31 @@
+- type: entity
+  parent: LockerMime
+  id: LockerMimeFilled
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillLockerMime
+
+- type: entityTable
+  id: FillLockerMime
+  table: !type:AllSelector
+    children:
+    - id: RubberStampMime
+
+- type: entity
+  parent: LockerClown
+  id: LockerClownFilled
+  suffix: Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillLockerClown
+
+- type: entityTable
+  id: FillLockerClown
+  table: !type:AllSelector
+    children:
+    - id: RubberStampClown

@@ -1,7 +1,11 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
+<<<<<<< HEAD
     "copyright": "sprited by slaybrine (Discord)",
+=======
+    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/2fea0a59470c476cf3f927833d3918d89cbe6af8. Vox states by Flareguy for Space Station 14",
+>>>>>>> 0ac1f64b65857998c20cb63127607b175a63896c
     "size": {
         "x": 32,
         "y": 32

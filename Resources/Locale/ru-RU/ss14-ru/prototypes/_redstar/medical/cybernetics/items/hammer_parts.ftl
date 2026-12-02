@@ -1,0 +1,10 @@
+ent-BaseWoodenHandle = деревянная ручка
+    .desc = Обычная деревянная ручка, которая может использоваться в крафте.
+ent-WoodenHandleHammer = ручка молотка
+    .desc = { ent-BaseWoodenHandle.desc }
+ent-MaterialScrew = стальной винт
+    .desc = Этот винт очень ржавый, не хочется им порезаться...
+    .suffix = Полный
+ent-MaterialScrewSingle = { ent-MaterialScrew }
+    .desc = { ent-MaterialScrew.desc }
+    .suffix = Один

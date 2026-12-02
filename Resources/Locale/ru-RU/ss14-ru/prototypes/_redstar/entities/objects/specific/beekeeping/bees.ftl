@@ -1,0 +1,16 @@
+ent-BeeQueen = пчелиная матка
+    .desc = Мать пчелиной колонии. Вставьте её в пустой улей с рамками, и колония начнёт жить.
+ent-BaseBeeErrand = { ent-BaseMob }
+    .desc = { ent-BaseMob.desc }
+ent-BaseBeeItem = { "" }
+    .desc = { "" }
+ent-BaseBeeWorker = { ent-BaseBeeErrand }
+    .desc = { ent-BaseBeeErrand.desc }
+ent-BeePollinator = рабочая пчела
+    .desc = Рабочая пчела в пыльце. Поднесите её к растению, чтобы опылить его.
+ent-BeeScout = пчела-разведчица
+    .desc = Единственная разведчица своего улья. Поднесите её к лотку, и она его запомнит; верните её домой, и улей узнает о нём.
+ent-BeeScoutIcon = пчела-разведчица
+    .desc = { "" }
+ent-BeePollinatorIcon = рабочая пчела
+    .desc = { "" }

@@ -231,6 +231,16 @@
   - UnderwearSocksCaptain
 
 - type: loadoutGroup
+  id: CaptainShoes
+  name: loadout-group-captain-shoes
+  loadouts:
+  - LacedShoes
+  - LeatherShoes
+  - BlackCommandHeels
+  - BlueCommandHeels
+  - RedCommandHeels
+
+- type: loadoutGroup
   id: HeadOfPersonnelUnderwear
   name: loadout-group-underwear
   minLimit: 3
@@ -240,6 +250,16 @@
   - UnderwearTopBraHeadOfPersonnel
   - UnderwearBottomPantiesHeadOfPersonnel
   - UnderwearSocksHeadOfPersonnel
+
+- type: loadoutGroup
+  id: HoPShoes
+  name: loadout-group-hop-shoes
+  loadouts:
+  - LacedShoes
+  - LeatherShoes
+  - BlackCommandHeels
+  - BlueCommandHeels
+  - RedCommandHeels
 
 # Law
 - type: loadoutGroup
@@ -404,8 +424,6 @@
   - UnderwearTopBraWarden
   - UnderwearBottomPantiesWarden
   - UnderwearSocksWarden
-
-
 
 # Dignitary
 - type: loadoutGroup
@@ -608,3 +626,68 @@
   - UnderwearBottomBoxersWizard
   - UnderwearTopBraWizard
   - UnderwearBottomPantiesWizard
+
+# Medical
+
+- type: loadoutGroup
+  id: GeneticistHead
+  name: loadout-group-geneticist-head
+  minLimit: 0
+  loadouts:
+  - BrigmedicHat
+  - BlueSurgeryCap
+  - NurseHat
+
+- type: loadoutGroup
+  id: GeneticistJumpsuit
+  name: loadout-group-geneticist-jumpsuit
+  loadouts:
+  - GeneticistJumpsuit
+  - GeneticistJumpskirt
+  - MedicalDoctorJumpsuit
+  - MedicalDoctorJumpskirt
+  - MedicalBlueScrubs
+
+- type: loadoutGroup
+  id: GeneticBackpack
+  name: loadout-group-geneticist-backpack
+  loadouts:
+  - GeneticistBackpack
+  - GeneticistSatchel
+  - GeneticistDuffel
+
+- type: loadoutGroup
+  id: GeneticistOuterClothing
+  name: loadout-group-geneticist-outerclothing
+  minLimit: 0
+  loadouts:
+  - RegularLabCoat
+  - GeneticistLabCoat
+  - GeneticistWintercoat
+
+- type: loadoutGroup
+  id: SurgeonHead
+  name: loadout-group-surgeon-head
+  minLimit: 0
+  loadouts:
+  - BlueSurgeryCap
+  - GreenSurgeryCap
+  - PurpleSurgeryCap
+
+- type: loadoutGroup
+  id: SurgeonJumpsuit
+  name: loadout-group-surgeon-jumpsuit
+  loadouts:
+  - MedicalBlueScrubs
+  - MedicalGreenScrubs
+  - MedicalPurpleScrubs
+  - MedicalDoctorJumpsuit
+  - MedicalDoctorJumpskirt
+
+- type: loadoutGroup
+  id: SurgeonOuterClothing
+  name: loadout-group-surgeon-outerclothing
+  minLimit: 0
+  loadouts:
+  - RegularLabCoat
+  - MedicalDoctorWintercoat

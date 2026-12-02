@@ -1,4 +1,4 @@
-﻿- type: biomeMarkerLayer
+- type: biomeMarkerLayer
   id: OreBlueSpaceCrystalLow
   entityMask:
     AsteroidRock: AsteroidRockBlueSpaceCrystal
@@ -9,6 +9,19 @@
   maxCount: 1
   minGroupSize: 1
   maxGroupSize: 2
+  radius: 4
+
+- type: biomeMarkerLayer
+  id: OreTitaniumLow
+  entityMask:
+    AsteroidRock: AsteroidRockTitanium
+    WallRock: WallRockTitanium
+    WallRockChromite: WallRockChromiteTitanium
+    WallRockSand: WallRockSandTitanium
+    WallRockSnow: WallRockSnowTitanium
+  maxCount: 2
+  minGroupSize: 2
+  maxGroupSize: 4
   radius: 4
 
 - type: biomeMarkerLayer
